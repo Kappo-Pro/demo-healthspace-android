@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="data"
+            type="com.vitalflow.app.data.model.response.EvaluationSession" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_gradient_custom"
+        android:padding="@dimen/_10dp"
+        android:layout_marginBottom="@dimen/_5dp"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivCheck"
+            android:layout_width="@dimen/_40dp"
+            android:layout_height="@dimen/_40dp"
+            android:tint="?attr/textDefault"
+            android:src="@drawable/ic_chevron_right"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/textview_inter_bold_16"
+            android:textColor="?attr/btnTextDefault"
+            android:layout_marginStart="@dimen/_10dp"
+            android:text="@{data.createdAt}"
+            app:layout_constraintBottom_toBottomOf="@+id/ivCheck"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/ivCheck"
+            tools:text="Jan 29, 4:03 AM" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+

@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="viewModel"
+            type="com.vitalflow.app.ui.home.omnirom.results.ScoreViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?attr/bgDefault"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <ImageButton
+            android:id="@+id/menuButton"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginStart="@dimen/_20dp"
+            android:layout_marginTop="@dimen/_16dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="@dimen/_8dp"
+            android:src="@drawable/backarrow_white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="?attr/iconStroke" />
+
+        <TextView
+            android:id="@+id/titleText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{viewModel.selectedDate}"
+            android:textColor="?attr/textDefault"
+            android:textSize="@dimen/_18dp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@id/menuButton"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/menuButton"
+            tools:text="March 8, 2023, 02:03 PM" />
+
+        <TextView
+            android:id="@+id/resultsTextView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:gravity="center"
+            android:text="Results"
+            android:textColor="?attr/textDefault"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/titleText" />
+
+        <FrameLayout
+            android:id="@+id/bodyImageContainer"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="@dimen/_16dp"
+            android:fillViewport="true"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/resultsTextView">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/frontDotsContainer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:paddingHorizontal="10dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    android:layout_marginBottom="@dimen/_48dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:visibility="visible">
+
+                    <ImageView
+                        android:id="@+id/bgImageFront"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_front_body"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintDimensionRatio="2:5"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <!-- Shoulder dots -->
+                    <TextView
+                        android:id="@+id/tvRightShoulder"
+                        style="@style/PainDotButton"
+                        android:background="@drawable/pain_custom_dot"
+                        android:gravity="center"
+                        android:text="@{viewModel.getBodyPartText(`rightShoulder`)}"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.27"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.25" />
+
+                    <TextView
+                        android:id="@+id/tvLeftShoulder"
+                        style="@style/PainDotButton"
+                        android:background="@drawable/pain_custom_dot"
+                        android:gravity="center"
+                        android:text="@{viewModel.getBodyPartText(`leftShoulder`)}"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.73"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.25" />
+
+                    <TextView
+                        android:id="@+id/tvRightElbow"
+                        style="@style/PainDotButton"
+                        android:background="@drawable/pain_custom_dot"
+                        android:gravity="center"
+                        android:text="@{viewModel.getBodyPartText(`rightElbow`)}"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.21"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.37" />
+
+                    <TextView
+                        android:id="@+id/tvLeftElbow"
+                        style="@style/PainDotButton"
+                        android:background="@drawable/pain_custom_dot"
+                        android:gravity="center"
+                        android:text="@{viewModel.getBodyPartText(`leftElbow`)}"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.79"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.37" />
+
+                    <TextView
+                        android:id="@+id/tvRightWrist"
+                        style="@style/PainDotButton"
+                        android:background="@drawable/pain_custom_dot"
+                        android:gravity="center"
+                        android:text="@{viewModel.getBodyPartText(`rightWrist`)}"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.12"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.48" />
+
+                    <TextView
+                        android:id="@+id/tvLeftWrist"
+                        style="@style/PainDotButton"
+                        android:background="@drawable/pain_custom_dot"
+                        android:gravity="center"
+                        android:text="@{viewModel.getBodyPartText(`leftWrist`)}"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.88"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.48" />
+
+                    <!-- Hip dots -->
+                    <TextView
+                        android:id="@+id/tvRightHip"
+                        style="@style/PainDotButton"
+                        android:background="@drawable/pain_custom_dot"
+                        android:gravity="center"
+                        android:text="@{viewModel.getBodyPartText(`rightHip`)}"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.38"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.47" />
+
+                    <TextView
+                        android:id="@+id/tvLeftHip"
+                        style="@style/PainDotButton"
+                        android:background="@drawable/pain_custom_dot"
+                        android:gravity="center"
+                        android:text="@{viewModel.getBodyPartText(`leftHip`)}"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.62"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.47" />
+
+                    <!-- Knee dots -->
+                    <TextView
+                        android:id="@+id/tvRightKnee"
+                        style="@style/PainDotButton"
+                        android:background="@drawable/pain_custom_dot"
+                        android:gravity="center"
+                        android:text="@{viewModel.getBodyPartText(`rightKnee`)}"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.42"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.675" />
+
+                    <TextView
+                        android:id="@+id/tvLeftKnee"
+                        style="@style/PainDotButton"
+                        android:background="@drawable/pain_custom_dot"
+                        android:gravity="center"
+                        android:text="@{viewModel.getBodyPartText(`leftKnee`)}"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.58"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.675" />
+
+                    <TextView
+                        android:id="@+id/tvNeck"
+                        style="@style/PainDotButton"
+                        android:background="@drawable/pain_custom_dot"
+                        android:gravity="center"
+                        android:text="@{viewModel.getBodyPartText(`neck`)}"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.22" />
+
+                    <TextView
+                        android:id="@+id/tvSpine"
+                        style="@style/PainDotButton"
+                        android:background="@drawable/pain_custom_dot"
+                        android:gravity="center"
+                        android:text="@{viewModel.getBodyPartText(`spine`)}"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.42" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </FrameLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+

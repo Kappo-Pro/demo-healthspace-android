@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/bgDefault"
+        android:padding="@dimen/_20dp"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <TextView
+            android:id="@+id/copyOrDownload"
+            style="@style/textview_inter_bold_16"
+            android:text="Copy Link or Download"
+            android:textColor="?attr/textDefault"
+            android:textSize="@dimen/_16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <LinearLayout
+            android:id="@+id/copyDownloadAction"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12dp"
+            android:background="@drawable/bg_solid_posture_bottom_sheet"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:padding="@dimen/_16dp"
+            app:layout_constraintTop_toBottomOf="@id/copyOrDownload">
+
+            <TextView
+                android:id="@+id/tvPdfLink"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="?attr/textDefault"
+                tools:text="https://qa.VitalFlow.ai/a4562b07-6da1-4hd..." />
+
+            <ImageView
+                android:id="@+id/copy"
+                android:layout_width="@dimen/_26dp"
+                android:layout_height="@dimen/_26dp"
+                android:layout_marginStart="10dp"
+                android:src="@drawable/copy_01"
+                android:background="@null"
+                app:tint="?attr/iconStroke" />
+
+            <ImageView
+                android:id="@+id/download"
+                android:layout_width="@dimen/_26dp"
+                android:layout_height="@dimen/_26dp"
+                android:layout_marginStart="10dp"
+                android:src="@drawable/download_ic"
+                android:background="@null"
+                app:tint="?attr/iconStroke" />
+
+        </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatButton
+            style="@style/button_custom"
+            android:layout_marginTop="@dimen/_20dp"
+            android:text="@string/view_report"
+            android:id="@+id/btnViewReport"
+            app:layout_constraintTop_toBottomOf="@+id/copyDownloadAction"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

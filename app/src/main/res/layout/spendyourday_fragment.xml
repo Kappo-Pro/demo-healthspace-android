@@ -1,0 +1,574 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="vm"
+            type="com.vitalflow.app.ui.home.intake.SpendYourDayViewModel" />
+
+        <import type="android.view.View" />
+    </data>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?attr/bgDefault"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingHorizontal="@dimen/_10dp">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivBack"
+                android:layout_width="@dimen/_25dp"
+                android:layout_height="@dimen/_25dp"
+                android:layout_marginTop="@dimen/_10dp"
+                android:src="@drawable/ic_chevron_left_white"
+                android:tint="?attr/iconStroke"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivLogout"
+                android:layout_width="@dimen/_30dp"
+                android:layout_height="@dimen/_30dp"
+                android:layout_marginTop="@dimen/_10dp"
+                android:src="@drawable/logout_svgrepo_com"
+                android:tint="?attr/iconStroke"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvTitle"
+                style="@style/textview_satoshi_semibold_16"
+                android:layout_marginTop="@dimen/_5dp"
+                android:text="@string/how_do_you_spend_your_day"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/ivBack" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvDesc"
+                style="@style/textview_inter_regular_14sp"
+                android:ellipsize="end"
+                android:maxLines="3"
+                android:text="@string/select_all_that_apply"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvTitle" />
+
+            <LinearLayout
+                android:id="@+id/llType"
+                android:layout_width="260dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="@dimen/_20dp"
+                android:background="@drawable/bg_switch_custom"
+                android:paddingHorizontal="@dimen/_4dp"
+                android:paddingVertical="@dimen/_2dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvDesc">
+
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnBasic"
+                    android:layout_width="125dp"
+                    android:layout_height="@dimen/_40dp"
+                    android:background="@drawable/bg_solid_switch_radius_10dp"
+                    android:paddingVertical="@dimen/_5dp"
+                    android:text="@string/basic"
+                    android:textColor="?switchButtonText"
+                    android:textSize="@dimen/_16dp" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnAdvance"
+                    android:layout_width="125dp"
+                    android:layout_height="@dimen/_40dp"
+                    android:background="@android:color/transparent"
+                    android:text="@string/advance"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_16dp" />
+            </LinearLayout>
+
+            <!--        <com.github.mikephil.charting.charts.BarChart-->
+            <!--            android:id="@+id/barChart"-->
+            <!--            android:layout_width="match_parent"-->
+            <!--            android:layout_height="200dp"-->
+            <!--            android:layout_marginTop="20dp"-->
+            <!--            app:layout_constraintTop_toBottomOf="@+id/llType"-->
+            <!--            app:layout_constraintStart_toStartOf="parent"-->
+            <!--            app:layout_constraintEnd_toEndOf="parent"/>-->
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvTotalHrs"
+                style="@style/textview_inter_regular_14sp"
+                android:layout_marginTop="@dimen/_15dp"
+                android:text="@string/total_hours_selected"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/llType" />
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardSitting"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_100dp"
+                android:layout_marginTop="@dimen/_20dp"
+                app:cardBackgroundColor="@color/color_3b3141"
+                app:cardCornerRadius="@dimen/_20dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvTotalHrs">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingHorizontal="@dimen/_10dp">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivSitting"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/_0dp"
+                        android:src="@drawable/human_sitting"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvsiohs"
+                        style="@style/textview_white_interfont_medium"
+                        android:text="@string/ohs"
+                        app:layout_constraintBottom_toBottomOf="@id/ivSitting"
+                        app:layout_constraintStart_toEndOf="@+id/ivSitting"
+                        app:layout_constraintTop_toTopOf="@+id/ivSitting" />
+
+                    <SeekBar
+                        android:id="@+id/sittingSeekbar"
+                        android:layout_width="@dimen/_0dp"
+                        android:layout_height="@dimen/_10dp"
+                        android:max="24"
+                        android:progress="0"
+                        android:progressDrawable="@drawable/seekbar_custom2"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/tvsi24hs"
+                        app:layout_constraintStart_toEndOf="@+id/tvsiohs"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvsi24hs"
+                        style="@style/textview_white_interfont_medium"
+                        android:text="@string/_24hs"
+                        app:layout_constraintBottom_toBottomOf="@id/ivSitting"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@+id/ivSitting" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/textview_white_interfont_medium"
+                        android:layout_marginBottom="@dimen/_5dp"
+                        android:text="@string/sitting"
+                        app:layout_constraintBottom_toTopOf="@id/sittingSeekbar"
+                        app:layout_constraintEnd_toEndOf="@+id/sittingSeekbar"
+                        app:layout_constraintStart_toStartOf="@+id/sittingSeekbar" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvSittingSelectedHrs"
+                        style="@style/textview_white_interfont_medium"
+                        android:layout_marginTop="@dimen/_5dp"
+                        app:layout_constraintEnd_toEndOf="@+id/sittingSeekbar"
+                        app:layout_constraintStart_toStartOf="@+id/sittingSeekbar"
+                        app:layout_constraintTop_toBottomOf="@id/sittingSeekbar"
+                        tools:text="7h" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardStanding"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_100dp"
+                android:layout_marginTop="@dimen/_20dp"
+                app:cardBackgroundColor="@color/color_3b3141"
+                app:cardCornerRadius="@dimen/_20dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/cardSitting">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingHorizontal="@dimen/_10dp">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivStanding"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/_0dp"
+                        android:src="@drawable/human_standing"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvstohs"
+                        style="@style/textview_white_interfont_medium"
+                        android:text="@string/ohs"
+                        app:layout_constraintBottom_toBottomOf="@id/ivStanding"
+                        app:layout_constraintStart_toEndOf="@+id/ivStanding"
+                        app:layout_constraintTop_toTopOf="@+id/ivStanding" />
+
+                    <SeekBar
+                        android:id="@+id/standingSeekbar"
+                        android:layout_width="@dimen/_0dp"
+                        android:layout_height="@dimen/_10dp"
+                        android:max="24"
+                        android:progress="0"
+                        android:progressDrawable="@drawable/seekbar_custom2"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/tvst24hs"
+                        app:layout_constraintStart_toEndOf="@+id/tvstohs"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvst24hs"
+                        style="@style/textview_white_interfont_medium"
+                        android:text="@string/_24hs"
+                        app:layout_constraintBottom_toBottomOf="@id/ivStanding"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@+id/ivStanding" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/textview_white_interfont_medium"
+                        android:layout_marginBottom="@dimen/_5dp"
+                        android:text="@string/standing"
+                        app:layout_constraintBottom_toTopOf="@id/standingSeekbar"
+                        app:layout_constraintEnd_toEndOf="@+id/standingSeekbar"
+                        app:layout_constraintStart_toStartOf="@+id/standingSeekbar" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvStandingSelectedHrs"
+                        style="@style/textview_white_interfont_medium"
+                        android:layout_marginTop="@dimen/_5dp"
+                        app:layout_constraintEnd_toEndOf="@+id/standingSeekbar"
+                        app:layout_constraintStart_toStartOf="@+id/standingSeekbar"
+                        app:layout_constraintTop_toBottomOf="@id/standingSeekbar"
+                        tools:text="7h" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardSleeping"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_100dp"
+                android:layout_marginTop="@dimen/_20dp"
+                app:cardBackgroundColor="@color/color_3b3141"
+                app:cardCornerRadius="@dimen/_20dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/cardStanding">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingHorizontal="@dimen/_10dp">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivSleeping"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/_0dp"
+                        android:src="@drawable/human_sleeping"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvslohs"
+                        style="@style/textview_white_interfont_medium"
+                        android:text="@string/ohs"
+                        app:layout_constraintBottom_toBottomOf="@id/ivSleeping"
+                        app:layout_constraintStart_toEndOf="@+id/ivSleeping"
+                        app:layout_constraintTop_toTopOf="@+id/ivSleeping" />
+
+                    <SeekBar
+                        android:id="@+id/sleepingSeekbar"
+                        android:layout_width="@dimen/_0dp"
+                        android:layout_height="@dimen/_10dp"
+                        android:max="24"
+                        android:progress="0"
+                        android:progressDrawable="@drawable/seekbar_custom2"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/tvsl24hs"
+                        app:layout_constraintStart_toEndOf="@+id/tvslohs"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvsl24hs"
+                        style="@style/textview_white_interfont_medium"
+                        android:text="@string/_24hs"
+                        app:layout_constraintBottom_toBottomOf="@id/ivSleeping"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@+id/ivSleeping" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/textview_white_interfont_medium"
+                        android:layout_marginBottom="@dimen/_5dp"
+                        android:text="@string/sleeping"
+                        app:layout_constraintBottom_toTopOf="@id/sleepingSeekbar"
+                        app:layout_constraintEnd_toEndOf="@+id/sleepingSeekbar"
+                        app:layout_constraintStart_toStartOf="@+id/sleepingSeekbar" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvSleepingSelectedHrs"
+                        style="@style/textview_white_interfont_medium"
+                        android:layout_marginTop="@dimen/_5dp"
+                        app:layout_constraintEnd_toEndOf="@+id/sleepingSeekbar"
+                        app:layout_constraintStart_toStartOf="@+id/sleepingSeekbar"
+                        app:layout_constraintTop_toBottomOf="@id/sleepingSeekbar"
+                        tools:text="7h" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardBending"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_100dp"
+                android:layout_marginTop="@dimen/_20dp"
+                android:visibility="@{vm.isAdvanceVisible ? View.VISIBLE : View.GONE}"
+                app:cardBackgroundColor="@color/color_3b3141"
+                app:cardCornerRadius="@dimen/_20dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/cardSleeping">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingHorizontal="@dimen/_10dp">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivBending"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/_0dp"
+                        android:src="@drawable/human_bending"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvbeohs"
+                        style="@style/textview_white_interfont_medium"
+                        android:text="@string/ohs"
+                        app:layout_constraintBottom_toBottomOf="@id/ivBending"
+                        app:layout_constraintStart_toEndOf="@+id/ivBending"
+                        app:layout_constraintTop_toTopOf="@+id/ivBending" />
+
+                    <SeekBar
+                        android:id="@+id/bendingSeekbar"
+                        android:layout_width="@dimen/_0dp"
+                        android:layout_height="@dimen/_10dp"
+                        android:max="24"
+                        android:progress="0"
+                        android:progressDrawable="@drawable/seekbar_custom2"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/tvBen24hs"
+                        app:layout_constraintStart_toEndOf="@+id/tvbeohs"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvBen24hs"
+                        style="@style/textview_white_interfont_medium"
+                        android:text="@string/_24hs"
+                        app:layout_constraintBottom_toBottomOf="@id/ivBending"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@+id/ivBending" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/textview_white_interfont_medium"
+                        android:layout_marginBottom="@dimen/_5dp"
+                        android:text="@string/bending"
+                        app:layout_constraintBottom_toTopOf="@id/bendingSeekbar"
+                        app:layout_constraintEnd_toEndOf="@+id/bendingSeekbar"
+                        app:layout_constraintStart_toStartOf="@+id/bendingSeekbar" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvBendingSelectedHrs"
+                        style="@style/textview_white_interfont_medium"
+                        android:layout_marginTop="@dimen/_5dp"
+                        app:layout_constraintEnd_toEndOf="@+id/bendingSeekbar"
+                        app:layout_constraintStart_toStartOf="@+id/bendingSeekbar"
+                        app:layout_constraintTop_toBottomOf="@id/bendingSeekbar"
+                        tools:text="7h" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardLifting"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_100dp"
+                android:layout_marginTop="@dimen/_20dp"
+                android:visibility="@{vm.isAdvanceVisible ? View.VISIBLE : View.GONE}"
+                app:cardBackgroundColor="@color/color_3b3141"
+                app:cardCornerRadius="@dimen/_20dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/cardBending">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingHorizontal="@dimen/_10dp">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivLifting"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/_0dp"
+                        android:src="@drawable/human_lifting"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvLifohs"
+                        style="@style/textview_white_interfont_medium"
+                        android:text="@string/ohs"
+                        app:layout_constraintBottom_toBottomOf="@id/ivLifting"
+                        app:layout_constraintStart_toEndOf="@+id/ivLifting"
+                        app:layout_constraintTop_toTopOf="@+id/ivLifting" />
+
+                    <SeekBar
+                        android:id="@+id/liftingSeekbar"
+                        android:layout_width="@dimen/_0dp"
+                        android:layout_height="@dimen/_10dp"
+                        android:max="24"
+                        android:progress="0"
+                        android:progressDrawable="@drawable/seekbar_custom2"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/tvLif24hs"
+                        app:layout_constraintStart_toEndOf="@+id/tvLifohs"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvLif24hs"
+                        style="@style/textview_white_interfont_medium"
+                        android:text="@string/_24hs"
+                        app:layout_constraintBottom_toBottomOf="@id/ivLifting"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@+id/ivLifting" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/textview_white_interfont_medium"
+                        android:layout_marginBottom="@dimen/_5dp"
+                        android:text="@string/lifting"
+                        app:layout_constraintBottom_toTopOf="@id/liftingSeekbar"
+                        app:layout_constraintEnd_toEndOf="@+id/liftingSeekbar"
+                        app:layout_constraintStart_toStartOf="@+id/liftingSeekbar" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvLiftingSelectedHrs"
+                        style="@style/textview_white_interfont_medium"
+                        android:layout_marginTop="@dimen/_5dp"
+                        app:layout_constraintEnd_toEndOf="@+id/liftingSeekbar"
+                        app:layout_constraintStart_toStartOf="@+id/liftingSeekbar"
+                        app:layout_constraintTop_toBottomOf="@id/liftingSeekbar"
+                        tools:text="7h" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.cardview.widget.CardView>
+
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardWalking"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_100dp"
+                android:layout_marginTop="@dimen/_20dp"
+                android:visibility="@{vm.isAdvanceVisible ? View.VISIBLE : View.GONE}"
+                app:cardBackgroundColor="@color/color_3b3141"
+                app:cardCornerRadius="@dimen/_20dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/cardLifting">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingHorizontal="@dimen/_10dp">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivWalking"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/_0dp"
+                        android:src="@drawable/human_walking"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvwalkohs"
+                        style="@style/textview_white_interfont_medium"
+                        android:text="@string/ohs"
+                        app:layout_constraintBottom_toBottomOf="@id/ivWalking"
+                        app:layout_constraintStart_toEndOf="@+id/ivWalking"
+                        app:layout_constraintTop_toTopOf="@+id/ivWalking" />
+
+                    <SeekBar
+                        android:id="@+id/walkingSeekbar"
+                        android:layout_width="@dimen/_0dp"
+                        android:layout_height="@dimen/_10dp"
+                        android:max="24"
+                        android:progress="0"
+                        android:progressDrawable="@drawable/seekbar_custom2"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/tvWalking24hs"
+                        app:layout_constraintStart_toEndOf="@+id/tvwalkohs"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvWalking24hs"
+                        style="@style/textview_white_interfont_medium"
+                        android:text="@string/_24hs"
+                        app:layout_constraintBottom_toBottomOf="@id/ivWalking"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@+id/ivWalking" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/textview_white_interfont_medium"
+                        android:layout_marginBottom="@dimen/_5dp"
+                        android:text="@string/walking"
+                        app:layout_constraintBottom_toTopOf="@id/walkingSeekbar"
+                        app:layout_constraintEnd_toEndOf="@+id/walkingSeekbar"
+                        app:layout_constraintStart_toStartOf="@+id/walkingSeekbar" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvWalkingSelectedHrs"
+                        style="@style/textview_white_interfont_medium"
+                        android:layout_marginTop="@dimen/_5dp"
+                        app:layout_constraintEnd_toEndOf="@+id/walkingSeekbar"
+                        app:layout_constraintStart_toStartOf="@+id/walkingSeekbar"
+                        app:layout_constraintTop_toBottomOf="@id/walkingSeekbar"
+                        tools:text="7h" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnProceed"
+                style="@style/button_custom"
+                android:layout_marginTop="@dimen/_50dp"
+                android:layout_marginBottom="@dimen/_50dp"
+                android:text="@string/proceed"
+                app:background="@{vm.totalHrs > 0 ? 24 >= vm.totalHrs ? @drawable/bg_solid_custom : @drawable/bg_solid_disabled : @drawable/bg_solid_disabled}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/cardWalking" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</layout>
+

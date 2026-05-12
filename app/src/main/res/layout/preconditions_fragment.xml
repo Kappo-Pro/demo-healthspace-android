@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="vm"
+            type="com.vitalflow.app.ui.home.intake.PreconditionsViewModel" />
+
+        <import type="android.view.View" />
+    </data>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/pre_conditions_bg_img"
+        android:paddingHorizontal="@dimen/_10dp"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/centerGuide"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.5" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivBack"
+            android:layout_width="@dimen/_25dp"
+            android:layout_height="@dimen/_25dp"
+            android:layout_marginTop="@dimen/_10dp"
+            android:src="@drawable/ic_chevron_left_white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivLogout"
+            android:layout_width="@dimen/_30dp"
+            android:layout_height="@dimen/_30dp"
+            android:src="@drawable/logout_svgrepo_com"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="@dimen/_10dp"/>
+
+        <TextView
+            android:id="@+id/tvDesc"
+            style="@style/textview_inter_regular_12sp"
+            android:layout_marginBottom="@dimen/_20dp"
+            android:text="@string/if_you_answer_yes_to_any_of_the_following_questions_you_should_seek_medical_clearance_before_proceeding_with_enrollment"
+            android:textAlignment="center"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_14sp"
+            app:layout_constraintBottom_toTopOf="@id/tvLongDesc"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/tvTitle"
+            style="@style/textview_satoshi_semibold_16"
+            android:layout_marginBottom="@dimen/_20dp"
+            android:text="@string/pre_existing_conditions"
+            android:textAlignment="center"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_16sp"
+            app:layout_constraintBottom_toTopOf="@id/tvDesc"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnProceed"
+            style="@style/button_custom"
+            app:background="@{vm.isTermsAgrees ? @drawable/bg_solid_custom : @drawable/bg_solid_disabled}"
+            android:layout_marginBottom="@dimen/_40dp"
+            android:text="@string/proceed"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clConditions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/_20dp"
+            android:layout_marginBottom="@dimen/_15dp"
+            android:background="@drawable/bg_outline_10r_8561bf"
+            android:paddingHorizontal="@dimen/_10dp"
+            app:layout_constraintBottom_toTopOf="@+id/btnProceed"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivAgree"
+                android:layout_width="@dimen/_24dp"
+                android:layout_height="@dimen/_24dp"
+                android:layout_marginStart="@dimen/_5dp"
+                android:src="@{vm.isTermsAgrees ? @drawable/ic_checkbox_selected : @drawable/ic_checkboxmultiselection}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:src="@drawable/ic_checkbox_selected"
+                tools:visibility="visible" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvConditions"
+                style="@style/textview_inter_bold_16"
+                android:layout_width="0dp"
+                android:padding="@dimen/_12dp"
+                android:text="@string/i_acknowledge_i_do_not_have_any_of_the_criteria_listed_above_and_am_eligible_to_participate_in_this_program"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_14sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/ivAgree"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvLongDesc"
+            style="@style/textview_inter_regular_12sp"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/_20dp"
+            android:layout_marginBottom="@dimen/_15dp"
+            android:background="@drawable/bg_outline_10r_8561bf"
+            android:padding="@dimen/_12dp"
+            android:text="@string/are_there_any_pre_existing_conditions_or_recent_surgical_procedures_that_impact_your_current_functional_movement_do_you_have_balance_issues_are_you_enrolled_in_any_existing_physical_therapy_program_are_you_experiencing_any_joint_discomfort_that_affects_your_mobility"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_14sp"
+            app:layout_constraintBottom_toTopOf="@+id/clConditions"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+

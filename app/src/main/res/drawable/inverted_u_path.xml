@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <path
+        android:name="inverted_u"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/holo_blue_dark"
+        android:strokeWidth="5"
+        android:pathData="M 30,170 C 80,30 120,30 170,170" />
+</vector>

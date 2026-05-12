@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Move from left to right -->
+    <objectAnimator
+        android:propertyName="translationX"
+        android:valueFrom="0dp"
+        android:valueTo="200dp"
+        android:duration="1000"
+        android:repeatCount="infinite"
+        android:repeatMode="reverse"/>
+
+    <!-- Move from bottom to top and back down -->
+    <objectAnimator
+        android:propertyName="translationY"
+        android:valueFrom="200dp"
+        android:valueTo="0dp"
+        android:duration="1000"
+        android:repeatCount="infinite"
+        android:repeatMode="reverse"/>
+
+</set>

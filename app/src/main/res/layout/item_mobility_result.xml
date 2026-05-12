@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="category"
+            type="com.vitalflow.app.ui.home.omnirom.results.MobilityAdapter.MobilityCategory" />
+
+        <variable
+            name="isExpanded"
+            type="Boolean" />
+
+        <variable
+            name="hasExercises"
+            type="Boolean" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/mobility_item_background"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:padding="@dimen/_10dp"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <LinearLayout
+            android:id="@+id/headerContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:background="@drawable/mobility_header_background">
+
+            <ImageView
+                android:id="@+id/expandIcon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="12dp"
+                android:src="@{isExpanded ? @drawable/ic_minus : @drawable/ic_plus}"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/mobilityTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@{category.title}"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="Optimal Mobility" />
+
+            <TextView
+                android:id="@+id/scoreRange"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@{category.displayRange}"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                tools:text="90 - 100" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/expandedContent"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/measurement_last_bg"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:visibility="@{isExpanded ? android.view.View.VISIBLE : android.view.View.GONE}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/headerContainer"
+            tools:visibility="visible">
+
+            <!-- Description text -->
+            <TextView
+                android:id="@+id/descriptionText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:text="@{category.description}"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                tools:text="Exceptional mobility and flexibility, moving effortlessly with full range. Ideal for Peak Performance." />
+
+            <!-- Dynamic measurement section container -->
+            <LinearLayout
+                android:id="@+id/measurementSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="vertical">
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+

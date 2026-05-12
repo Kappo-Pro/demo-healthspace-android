@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="user"
+            type="com.vitalflow.app.data.model.response.UserAdminResponse.Profile" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/_5dp"
+        android:background="@drawable/bg_list_item_custom"
+        android:padding="8dp"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivCheck"
+            android:layout_width="@dimen/_40dp"
+            android:layout_height="@dimen/_40dp"
+            android:src="@drawable/ic_chevron_right_white"
+            android:tint="?attr/splashTextColor"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/fullNameText"
+            style="@style/textview_inter_bold_16"
+            android:layout_marginStart="@dimen/_10dp"
+            android:text="@{(!user.firstName.isEmpty() || !user.lastName.isEmpty()) ? (user.firstName + ` ` + user.lastName) : (user.fullName != null ? user.fullName : `Unknown User`)}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="John Doe" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/emailText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:alpha="0.9"
+            android:text="@{user.email}"
+            android:textColor="?attr/textDefault"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toStartOf="@id/ivCheck"
+            app:layout_constraintStart_toStartOf="@id/fullNameText"
+            app:layout_constraintTop_toBottomOf="@id/fullNameText"
+            tools:text="example@email.com" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+

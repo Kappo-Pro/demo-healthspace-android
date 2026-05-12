@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="viewModel"
+            type="com.vitalflow.app.ui.auth.login_account.InviteViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingHorizontal="@dimen/_20dp"
+        android:background="?attr/bgDefault"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_60dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:src="?attr/logo"
+            android:layout_marginTop="@dimen/_100dp"
+            android:id="@+id/ivLogo" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            style="@style/edittext_solid_14sp"
+            android:layout_width="0dp"
+            android:hint="@string/invite_code"
+            android:id="@+id/codeinvite"
+            android:text="@={viewModel.inviteCode}"
+            android:layout_marginTop="@dimen/_50dp"
+            app:layout_constraintTop_toBottomOf="@+id/ivLogo"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintWidth_percent="0.8"
+            android:drawableLeft="@drawable/ic_send_01"
+            android:drawableTint="?attr/iconStroke"
+            android:drawablePadding="@dimen/_10dp"
+            android:inputType="textCapWords" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/codeinvit"
+            style="@style/edittext_solid_14sp"
+            android:layout_width="0dp"
+            android:layout_marginTop="20dp"
+            android:text="@string/invite_code_message"
+            android:textAlignment="center"
+            android:clickable="false"
+            android:longClickable="false"
+            android:cursorVisible="false"
+            android:drawablePadding="@dimen/_10dp"
+            android:layout_height="wrap_content"
+            android:drawableTint="@color/white"
+            app:layout_constraintStart_toStartOf="@id/codeinvite"
+            app:layout_constraintEnd_toEndOf="@id/codeinvite"
+            app:layout_constraintTop_toBottomOf="@+id/codeinvite" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            style="@style/button_custom_form"
+            android:layout_width="0dp"
+            android:id="@+id/send_button"
+            android:text="@string/send_account"
+            android:layout_marginVertical="20dp"
+            app:layout_constraintWidth_percent="0.8"
+            app:layout_constraintTop_toBottomOf="@id/codeinvit"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+

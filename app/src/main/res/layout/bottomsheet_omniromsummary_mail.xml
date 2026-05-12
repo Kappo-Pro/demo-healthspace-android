@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.text.TextUtils" />
+
+        <import type="android.view.View" />
+
+        <variable
+            name="sectionName"
+            type="String" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/_16dp"
+        android:paddingBottom="@dimen/_20dp"
+        android:background="@drawable/bottom_sheet_background_6941c6"
+        android:gravity="center_horizontal"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <!-- Top handle -->
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivHorizontlLIne"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/center_horizontal_line" />
+
+        <!-- Title -->
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvTitle"
+            style="@style/textview_inter_bold_16"
+            android:layout_marginTop="@dimen/_5dp"
+            android:text="@string/send_assessment_results"
+            android:textAlignment="center"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- Email input -->
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/etEmail"
+            style="@style/edittext_solid_14sp"
+            android:hint="@string/add_e_mail_address"
+            android:layout_marginTop="@dimen/_30dp"
+            android:inputType="textWebEmailAddress"
+            android:drawablePadding="@dimen/_10dp"
+            android:text="@={sectionName}" />
+
+        <!-- Scrollable Content -->
+        <ScrollView
+            android:id="@+id/scrollView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true"
+            android:layout_marginTop="@dimen/_16dp">
+
+            <LinearLayout
+                android:id="@+id/llWebView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <WebView
+                    android:id="@+id/webView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Open Report Button (Fixed) -->
+        <LinearLayout
+            android:id="@+id/llOpenReport"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_16dp"
+            android:background="@drawable/bg_grey_rounded_corner"
+            android:gravity="center"
+            android:padding="@dimen/_12dp">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="@dimen/_22dp"
+                android:layout_height="@dimen/_22dp"
+                android:src="@drawable/ic_attachment"
+                android:tint="?attr/iconStroke"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/str_report"
+                android:textColor="?attr/iconStroke"
+                android:layout_marginStart="@dimen/_8dp"
+                android:textSize="@dimen/_14sp" />
+        </LinearLayout>
+
+        <!-- Send Email Button (Fixed) -->
+        <LinearLayout
+            android:id="@+id/llSendEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_green"
+            android:gravity="center"
+            android:padding="@dimen/_12dp"
+            android:layout_marginTop="@dimen/_16dp">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="@dimen/_24dp"
+                android:layout_height="@dimen/_24dp"
+                android:src="@drawable/ic_email_template" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/str_send"
+                android:textColor="@color/black"
+                android:layout_marginStart="@dimen/_8dp"
+                android:textSize="@dimen/_14sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</layout>
+

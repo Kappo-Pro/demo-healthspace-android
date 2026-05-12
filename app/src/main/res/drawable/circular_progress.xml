@@ -1,0 +1,17 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Background Circle (color_E31B54) -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/color_E31B54"/>
+        </shape>
+    </item>
+
+    <!-- Foreground Progress (Changing based on timer) -->
+    <item>
+        <clip>
+            <shape android:shape="oval">
+                <solid android:color="@color/white"/>
+            </shape>
+        </clip>
+    </item>
+</layer-list>

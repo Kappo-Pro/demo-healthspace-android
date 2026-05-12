@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:icon="@drawable/bar_chart_square"
+        android:id="@+id/posture_home"
+        android:title="Summary"/>
+
+    <item
+        android:icon="@drawable/ic_bar_line_chart"
+        android:id="@+id/posture_results"
+        android:title="Results" />
+
+    <item
+        android:icon="@drawable/target_04"
+        android:id="@+id/posture_action"
+        android:title="Action" />
+</menu>

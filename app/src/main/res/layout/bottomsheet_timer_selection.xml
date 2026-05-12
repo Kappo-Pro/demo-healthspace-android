@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FF060208"
+        android:paddingHorizontal="@dimen/_10dp"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+
+        <TextView
+            android:id="@+id/tvTitle"
+            style="@style/textview_inter_bold_16"
+            android:layout_marginTop="16dp"
+            android:text="@string/the_transition_time_for_the_exercises_in_seconds"
+            android:textAlignment="center"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_16sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:layout_marginTop="@dimen/_30dp"
+            android:background="@drawable/bg_gradient_custom"
+            app:layout_constraintTop_toBottomOf="@id/tvTitle"
+            tools:itemCount="5"
+            tools:listitem="@layout/item_timer" />
+
+        <LinearLayout
+            android:id="@+id/manualInputLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="@dimen/_8dp"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/recyclerView"
+            tools:visibility="visible">
+
+            <EditText
+                android:id="@+id/etManualTime"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@android:drawable/edit_text"
+                android:hint="@string/enter_time_sec"
+                android:inputType="number"
+                android:maxLength="2" />
+
+            <Button
+                android:id="@+id/btnSubmit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_8dp"
+                android:text="@string/submit" />
+        </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnCancel"
+            style="@style/button_custom"
+            android:layout_marginTop="@dimen/_20dp"
+            android:layout_marginBottom="20dp"
+            android:text="@string/cancel"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/manualInputLayout" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <import type="android.view.View" />
+        <variable
+            name="data"
+            type="com.vitalflow.app.data.model.response.PainOptionsResponse.PainFactor" />
+
+        <variable
+            name="isCheckDisplay"
+            type="Boolean" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/_10dp"
+        android:background="?attr/bgDefault"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="@dimen/_24dp"
+            android:layout_height="@dimen/_24dp"
+            android:src="@{data.selected ? @drawable/ic_checkbox_selected : @drawable/ic_checkboxmultiselection}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:id="@+id/ivCheck"
+            tools:src="@drawable/ic_checkbox_selected"
+            />
+<!--        android:visibility="@{isCheckDisplay ? View.VISIBLE : View.GONE}"-->
+
+        <androidx.appcompat.widget.AppCompatTextView
+            app:layout_constraintStart_toEndOf="@+id/ivCheck"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_width="@dimen/_0dp"
+            android:layout_marginHorizontal="@dimen/_10dp"
+            android:ellipsize="end"
+            style="@style/textview_inter_bold_16"
+            android:maxLines="2"
+            tools:text="Illness"
+            android:text="@{data.name}"
+            />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+

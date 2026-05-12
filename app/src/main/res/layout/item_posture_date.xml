@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="postureitem"
+            type="com.vitalflow.app.data.model.response.PostureSummaryResponse.PostureDaum" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:alpha="@{postureitem.postureAnalytics.size() != 4 ? 0.6f : 1f}"
+        android:padding="8dp"
+        android:layout_marginBottom="@dimen/_5dp"
+        android:background="@drawable/bg_list_item_custom"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivCheck"
+            android:layout_width="@dimen/_30dp"
+            android:layout_height="@dimen/_30dp"
+            android:layout_marginRight="16dp"
+            android:src="@drawable/ic_chevron_right"
+            android:tint="?attr/splashTextColor"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/dateTextView"
+            style="@style/textview_inter_bold_16"
+            android:layout_marginStart="@dimen/_10dp"
+            android:paddingVertical="@dimen/_16dp"
+            android:text="@{postureitem.createdAt}"
+            android:textColor="?attr/btnTextDefault"
+            app:layout_constraintBottom_toBottomOf="@id/ivCheck"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/ivCheck"
+            tools:text="Jan 29, 2025 4:03 AM" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+
+

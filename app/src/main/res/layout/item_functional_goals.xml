@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="data"
+            type="com.vitalflow.app.data.model.response.FunctionalGoalsResponse" />
+        <import type="android.view.View" />
+
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="?attr/btnDefault"
+        app:cardCornerRadius="@dimen/_10dp"
+        android:layout_marginHorizontal="@dimen/_10dp"
+        android:layout_marginVertical="@dimen/_5dp"
+        tools:theme="@style/Theme.VitalFlow.Vibrant">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@{data.isSelected ? @drawable/bg_plans_selection : @drawable/bg_plans_unselection}"
+       >
+<!--        android:background="@{data.isSelected ? @color/color_999999 : @color/color_3b3141}"-->
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.25"
+            android:id="@+id/gudieline1"
+
+            />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="@dimen/_0dp"
+            android:layout_height="@dimen/_0dp"
+            android:id="@+id/ivThumbnail"
+            tools:src="@drawable/ic_functional_human"
+            android:src="@drawable/human_walking"
+           app:layout_constraintEnd_toStartOf="@+id/gudieline1"
+            app:layout_constraintTop_toTopOf="parent"
+            android:scaleType="fitCenter"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="@dimen/_0dp"
+                android:layout_height="wrap_content"
+               tools:background="@color/color_3b3141"
+                app:layout_constraintTop_toTopOf="parent"
+                android:paddingHorizontal="@dimen/_5dp"
+                app:layout_constraintStart_toEndOf="@+id/gudieline1"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvTitle"
+                    style="@style/textview_white_satoshi_semibold_14"
+                    android:layout_marginTop="@dimen/_10dp"
+                    tools:text="@string/pre_existing_conditions"
+                    android:text="@{data.title}"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvDesc"
+                    style="@style/textview_inter_regular_14sp"
+                    android:layout_marginTop="@dimen/_10dp"
+                    android:textSize="@dimen/_12sp"
+                    tools:text="@string/ease_discomfort_with_rest_breathing_or_movement_to_reduce_stress_and_feel_better"
+                    app:layout_constraintTop_toBottomOf="@+id/tvTitle"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/_5dp"
+                    android:ellipsize="end"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.cardview.widget.CardView>
+</layout>
+

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+<!--    <item-->
+<!--        android:id="@+id/tutorialLetsmoveFragment"-->
+<!--        android:icon="@drawable/play_square"-->
+<!--        android:title="Tutorial" />-->
+
+    <item
+        android:id="@+id/exerciseLetsMoveFragment"
+        android:icon="@drawable/ic_menu"
+        android:title="Exercises" />
+
+    <item
+        android:id="@+id/cameraFragment"
+        android:icon="@drawable/video_recorder__grey"
+        android:title="Let'sMove" />
+</menu>

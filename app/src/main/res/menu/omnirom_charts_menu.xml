@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/chartFragment"
+        android:title="Chart"
+        android:icon="@null"
+        android:enabled="true" />
+
+    <item
+        android:id="@+id/scoreFragment"
+        android:title="Scores"
+        android:icon="@null"
+        android:enabled="true" />
+
+    <item
+        android:id="@+id/mobilityFragment"
+        android:title="Mobility"
+        android:icon="@null"
+        android:enabled="true" />
+
+</menu>

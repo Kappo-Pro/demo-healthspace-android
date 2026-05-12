@@ -1,0 +1,80 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="viewModel"
+            type="com.vitalflow.app.ui.home.evaluation.intro.SplashScreenViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingHorizontal="@dimen/_20dp"
+        android:background="?attr/bgDefault"
+        tools:context=".SplashScreenFragment"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivLogo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_60dp"
+            android:src="?attr/logo"
+            android:contentDescription="Logo"
+            app:layout_constraintWidth_percent="0.6"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/viewPager"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="24dp"
+            android:clipToPadding="false"
+            android:clipChildren="false"
+            android:paddingStart="40dp"
+            android:paddingEnd="40dp"
+            app:layout_constraintTop_toBottomOf="@id/ivLogo"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/dots_indicator"
+            app:layout_constraintHeight_default="percent"
+            app:layout_constraintHeight_percent="0.65" />
+
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/dots_indicator"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_16dp"
+            android:background="@android:color/transparent"
+            app:tabBackground="@drawable/tab_selector_background"
+            app:layout_constraintTop_toBottomOf="@id/viewPager"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/startjourney_button"
+            app:layout_constraintVertical_bias="0.0"
+            app:tabIndicatorHeight="0dp"
+            app:tabMinWidth="16dp"
+            app:tabMaxWidth="16dp"
+            app:tabPadding="0dp"
+            app:tabGravity="center" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            style="@style/intro_pager_button"
+            android:id="@+id/startjourney_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/start_journey"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="@dimen/_30dp"
+            app:layout_constraintTop_toBottomOf="@id/dots_indicator"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintVertical_bias="0.0" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+

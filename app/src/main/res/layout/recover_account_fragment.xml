@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.vitalflow.app.ui.auth.recover_account.RecoverAccountViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?attr/bgDefault"
+        android:paddingHorizontal="@dimen/_20dp"
+        tools:theme="@style/Theme.VitalFlow.Vibrant">
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10dp"
+            android:layout_marginTop="@dimen/_20dp"
+            android:background="?attr/selectableItemBackground"
+            android:src="@drawable/backarrow_white"
+            android:tint="?attr/iconStroke"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivLogo"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_60dp"
+            android:layout_marginTop="@dimen/_100dp"
+            android:src="?attr/logo"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/etEmail"
+            style="@style/edittext_solid_14sp"
+            android:layout_marginTop="@dimen/_50dp"
+            android:drawableTint="?attr/iconStroke"
+            android:drawableLeft="@drawable/ic_email"
+            android:drawablePadding="@dimen/_10dp"
+            android:hint="@string/e_mail_to_recovery_password"
+            android:text="@={viewModel.forgotPasswordBeam.email}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/ivLogo" />
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvLogin"
+            style="@style/textview_56D4E"
+            android:layout_marginBottom="@dimen/_40dp"
+            android:text="Log in"
+            app:layout_constraintTop_toBottomOf="@id/tvGoBackTo"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvGoBackTo"
+            style="@style/textview_inter_regular_12sp"
+            android:text="@string/go_back_to"
+            app:layout_constraintBottom_toTopOf="@+id/tvLogin"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnRecover"
+            style="@style/button_custom_form"
+            android:layout_marginVertical="20dp"
+            android:text="@string/recover"
+            app:layout_constraintBottom_toTopOf="@+id/tvGoBackTo"
+            app:layout_constraintTop_toBottomOf="@id/etEmail"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+

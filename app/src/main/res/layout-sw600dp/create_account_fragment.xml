@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="vm"
+            type="com.vitalflow.app.ui.auth.create_account.CreateAccountViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?attr/bgDefault"
+        android:paddingHorizontal="@dimen/_40dp"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10dp"
+            android:layout_marginTop="@dimen/_20dp"
+            android:background="?attr/selectableItemBackground"
+            android:src="@drawable/backarrow_white"
+            android:tint="?attr/iconStroke"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivLogo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_100dp"
+            android:src="?attr/logo"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.7" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/formContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_50dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/ivLogo"
+            app:layout_constraintWidth_percent="0.6">
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/etEmail"
+                style="@style/edittext_solid_14sp"
+                android:layout_width="match_parent"
+                android:drawableLeft="@drawable/ic_email"
+                android:drawablePadding="@dimen/_10dp"
+                android:drawableTint="?attr/iconStroke"
+                android:hint="@string/email"
+                android:inputType="textWebEmailAddress"
+                android:text="@={vm.registerationBeam.email}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/etPassword"
+                style="@style/edittext_solid_14sp"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_15dp"
+                android:drawableLeft="@drawable/ic_lock"
+                android:drawableRight="@drawable/ic_hide_password"
+                android:drawablePadding="@dimen/_10dp"
+                android:drawableTint="?attr/iconStroke"
+                android:hint="@string/password"
+                android:inputType="textPassword"
+                android:text="@={vm.registerationBeam.password}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/etEmail" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/etConfirmPassword"
+                style="@style/edittext_solid_14sp"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_15dp"
+                android:drawableLeft="@drawable/ic_lock"
+                android:drawablePadding="@dimen/_10dp"
+                android:drawableTint="?attr/iconStroke"
+                android:hint="@string/confirm_password"
+                android:inputType="textPassword"
+                android:text="@={vm.registerationBeam.confirmPassword}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/etPassword" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Bottom button container -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/buttonContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="@dimen/_40dp"
+            app:layout_constraintTop_toBottomOf="@id/formContainer"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintWidth_percent="0.6">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnCreateAccount"
+                style="@style/button_custom_form"
+                android:layout_width="0dp"
+                android:layout_marginBottom="20dp"
+                android:text="@string/create_account"
+                app:layout_constraintBottom_toTopOf="@+id/tvAlryAcnt"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvAlryAcnt"
+                style="@style/textview_inter_regular_12sp"
+                android:layout_marginBottom="@dimen/_5dp"
+                android:text="@string/already_have_an_account"
+                app:layout_constraintBottom_toTopOf="@+id/tvLogin"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvLogin"
+                style="@style/textview_56D4E"
+                android:layout_marginBottom="@dimen/_20dp"
+                android:text="Log in"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+

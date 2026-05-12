@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="imageRes"
+            type="Integer" />
+
+        <variable
+            name="textRes"
+            type="Integer" />
+
+        <variable
+            name="logoRes"
+            type="Integer" />
+
+        <variable
+            name="headlineRes"
+            type="Integer" />
+
+        <variable
+            name="isLogoVisible"
+            type="Boolean" />
+
+        <variable
+            name="isHeadlineVisible"
+            type="Boolean" />
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:layout_margin="8dp"
+        app:cardCornerRadius="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_image"
+            android:clipChildren="true"
+            android:clipToPadding="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <!-- Image Section -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1.1"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/image"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:clipToOutline="true"
+                    android:scaleType="centerCrop"
+                    app:imageResource="@{imageRes}" />
+            </LinearLayout>
+
+            <!-- Logo & Text Section -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="0.9"
+                android:background="?attr/bgSplashText"
+                android:clipToOutline="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:outlineProvider="background"
+                android:padding="@dimen/_5dp">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/ivLogo"
+                    android:layout_width="@dimen/_100dp"
+                    android:layout_height="@dimen/_50dp"
+                    android:layout_gravity="center"
+                    android:clipToOutline="true"
+                    android:contentDescription="Logo"
+                    android:visibility="@{isLogoVisible ? View.VISIBLE : View.GONE}"
+                    app:imageResource="@{logoRes}" />
+
+                <TextView
+                    android:id="@+id/ivHeadline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@{headlineRes}"
+                    android:textAlignment="center"
+                    android:textColor="?attr/splashTextColor"
+                    android:textSize="@dimen/_12sp"
+                    android:textStyle="bold"
+                    android:visibility="@{isHeadlineVisible ? View.VISIBLE : View.VISIBLE}" />
+
+                <TextView
+                    android:id="@+id/text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/_2dp"
+                    android:lineSpacingExtra="4sp"
+                    android:text="@{textRes}"
+                    android:textAlignment="center"
+                    android:textColor="?attr/splashTextColor"
+                    android:textSize="@dimen/_10dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+</layout>

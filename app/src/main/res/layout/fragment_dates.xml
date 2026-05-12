@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="viewModel"
+            type="com.vitalflow.app.ui.home.omnirom.results.DatesViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?attr/bgDefault"
+        android:paddingHorizontal="@dimen/_20dp"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivBack"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginTop="@dimen/_16dp"
+            android:tint="?attr/iconStroke"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/backarrow_white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/titleText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/inter_bold"
+            android:text="@string/omnirom"
+            android:textColor="?attr/textDefault"
+            android:textSize="@dimen/_18dp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@id/ivBack"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/ivBack" />
+
+        <TextView
+            android:id="@+id/summaryLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_16dp"
+            android:alpha="0.7"
+            android:fontFamily="@font/inter_regular"
+            android:text="@string/summary"
+            android:textAlignment="center"
+            android:textColor="?attr/textDefault"
+            android:textSize="@dimen/_20sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/titleText" />
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/toggleGroup"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_40dp"
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="?attr/btnDefault"
+            app:cardCornerRadius="@dimen/_12dp"
+            app:layout_constraintStart_toStartOf="@+id/contentCard"
+            app:layout_constraintEnd_toEndOf="@+id/contentCard"
+            app:layout_constraintTop_toBottomOf="@id/summaryLabel">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:layout_marginVertical="@dimen/_2dp"
+                android:paddingHorizontal="@dimen/_4dp">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnCompleted"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:paddingVertical="@dimen/_5dp"
+                    android:textAllCaps="false"
+                    android:textSize="@dimen/_12sp"
+                    android:text="@string/completed"
+                    tools:textColor="@color/white"
+                    tools:background="@drawable/bg_solid_switch"
+                    android:background="@{viewModel.isCompleted ? @drawable/bg_solid_switch : @drawable/bg_transparent}"
+                    android:textColor="@{viewModel.isCompleted ? @color/white : @color/black}" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnInCompleted"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="@string/incompleted"
+                    android:textAllCaps="false"
+                    android:textSize="@dimen/_12sp"
+                    android:textColor="@{viewModel.isCompleted ? @color/black : @color/white}"
+                    tools:background="@android:color/transparent"
+                    android:background="@{viewModel.isCompleted ? @drawable/bg_transparent : @drawable/bg_solid_switch}"
+                    />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/contentCard"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="@dimen/_16dp"
+            android:layout_marginBottom="@dimen/_16dp"
+            app:cardCornerRadius="@dimen/_16dp"
+            app:strokeColor="@color/color_transparent"
+            app:cardBackgroundColor="@color/color_transparent"
+            app:layout_constraintTop_toBottomOf="@id/toggleGroup"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/datesContainer"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/datesRecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    tools:layout_editor_absoluteX="-59dp"
+                    tools:layout_editor_absoluteY="-27dp"
+                    tools:listitem="@layout/item_date" />
+
+                <include
+                    android:id="@+id/emptyStateContainer"
+                    layout="@layout/empty_state"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <ProgressBar
+            android:id="@+id/loadingProgressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:indeterminateTint="?attr/progressDialog"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/contentCard"
+            app:layout_constraintEnd_toEndOf="@id/contentCard"
+            app:layout_constraintStart_toStartOf="@id/contentCard"
+            app:layout_constraintTop_toTopOf="@id/contentCard" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+

@@ -1,0 +1,76 @@
+{
+  "data": [
+    {
+      "id": "65ded54fcff85df4e1477207",
+      "userId": "64d3088403aa26bd396d6e23",
+      "active": true,
+      "createdAt": "2024-02-28T06:40:15.010Z",
+      "updatedAt": "2024-02-28T06:40:15.010Z",
+      "status": "pendingReview",
+      "reportsId": null,
+      "painAssessments": [],
+      "healthSigns": {
+        "id": "65ded54fcff85df4e1477208",
+        "userId": "64d3088403aa26bd396d6e23",
+        "strapiHealthSignsIds": [
+          1
+        ],
+        "evaluationSessionId": "65ded54fcff85df4e1477207",
+        "notes": "",
+        "createdAt": "2024-02-28T06:40:15.022Z",
+        "updatedAt": "2024-02-28T06:40:15.022Z",
+        "strapiHealthSigns": [
+          {
+            "id": 1,
+            "attributes": {
+              "name": "Numbness or tingling in arm or legs",
+              "locale": "en"
+            }
+          }
+        ]
+      },
+      "medicalHistories": {
+        "id": "65ded54fcff85df4e1477209",
+        "userId": "64d3088403aa26bd396d6e23",
+        "strapiMedicalHistoriesIds": [
+          1
+        ],
+        "evaluationSessionId": "65ded54fcff85df4e1477207",
+        "notes": "",
+        "createdAt": "2024-02-28T06:40:15.032Z",
+        "updatedAt": "2024-02-28T06:40:15.032Z",
+        "strapiMedicalHistories": [
+          {
+            "id": 1,
+            "attributes": {
+              "name": "Hypertension",
+              "locale": "en"
+            }
+          }
+        ]
+      },
+      "ActivityStream": [
+        {
+          "id": "65ded54fcff85df4e147720a",
+          "userId": "64d3088403aa26bd396d6e23",
+          "physioterapistId": null,
+          "romSessionId": null,
+          "evaluationSessionId": "65ded54fcff85df4e1477207",
+          "rehabSessionId": null,
+          "createdAt": "2024-02-28T06:40:15.041Z",
+          "updatedAt": "2024-02-28T06:40:15.041Z"
+        }
+      ],
+      "ActivityStreamEvaluation": [],
+      "ActivityStreamFeedback": []
+    }
+  ],
+  "pagination": {
+    "total": 4,
+    "pageCount": 4,
+    "currentPage": 1,
+    "perPage": 1,
+    "from": 1,
+    "to": 1
+  }
+}

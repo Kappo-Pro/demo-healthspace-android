@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="button_width_percent" format="float" type="dimen">0.5</item>
+    <dimen name="tab_height">72dp</dimen>  <!-- Larger touch target -->
+    <dimen name="tab_padding_horizontal">32dp</dimen>
+    <dimen name="tab_elevation">10dp</dimen>
+
+    <dimen name="tab_text_size">16sp</dimen>
+
+</resources>

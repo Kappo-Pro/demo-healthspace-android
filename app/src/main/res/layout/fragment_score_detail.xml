@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.vitalflow.app.ui.home.omnirom.results.ScoreDetailViewModel" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/scoreDetailBg"
+        android:orientation="vertical"
+        android:padding="16dp"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+
+        <!-- Progress Overlay Container -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+            <!-- Scrollable Content Container -->
+            <ScrollView
+                android:id="@+id/svScoreDetail"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Header with Back Icon and Body Part Title -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/iv_back_icon"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:padding="4dp"
+                            android:src="@drawable/backarrow_white"
+                            app:tint="?attr/iconStroke" />
+
+                        <TextView
+                            android:id="@+id/tv_body_part_title"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginEnd="32dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="@{viewModel.bodyPartTitle}"
+                            android:textColor="@color/white"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            tools:text="Right Shoulder" />
+
+                    </LinearLayout>
+
+                    <!-- Average Score -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="24dp"
+                        android:background="@drawable/score_section_background"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="12dp">
+
+                        <TextView
+                            android:id="@+id/tv_average_score_label"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Average Score"
+                            android:textColor="@color/white"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/tv_average_score_value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/score_background"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="4dp"
+                            android:text="@{viewModel.averageScore}"
+                            android:textColor="@color/white"
+                            android:textSize="16sp"
+                            tools:text="76.11" />
+                    </LinearLayout>
+
+                    <!-- Exercise Details RecyclerView -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rv_flexion_extension"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/_100dp"
+                        android:nestedScrollingEnabled="false"
+                        tools:listitem="@layout/item_score_detail" />
+
+
+                    <!-- Updated Functional Mobility Section -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_functional_mobility"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_top_rounded"
+                            android:paddingHorizontal="16dp"
+                            android:paddingVertical="12dp"
+                            android:textAlignment="center"
+                            android:textColor="@color/white"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            tools:text="Functional Mobility:" />
+
+                        <TextView
+                            android:id="@+id/tv_functional_mobility_description"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/measurement_last_bg"
+                            android:lineSpacingMultiplier="1.2"
+                            android:paddingHorizontal="16dp"
+                            android:paddingVertical="12dp"
+                            android:textColor="@color/white"
+                            android:textSize="14sp"
+                            tools:text="Strong and agile, with minimal mobility restrictions that do not impact daily activities. Well balanced movement patterns." />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- Progress Bar (Overlay) -->
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:visibility="gone"
+                android:indeterminateTint="?attr/progressDialog" />
+
+        </FrameLayout>
+
+
+    </LinearLayout>
+</layout>
+

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VitalFlow Dev</string>
+    <string name="base_url">https://dev-api.vitalflow.example.com/v1/</string>
+    <string name="strapi_url">https://dev-cms.vitalflow.example.com/api/</string>
+</resources>

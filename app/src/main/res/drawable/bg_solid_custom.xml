@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:shape="rectangle">
+
+<!--    <stroke-->
+<!--        android:width="2dp"-->
+<!--    android:color="@color/color_8561bf" />-->
+
+    <solid android:color="?attr/btnDefault"/>
+
+    <corners android:radius="@dimen/_25dp" />
+
+</shape>

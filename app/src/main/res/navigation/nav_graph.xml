@@ -1,0 +1,1764 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/inviteCodeFragment">
+    <fragment
+        android:id="@+id/inviteCodeFragment"
+        android:name="com.vitalflow.app.ui.auth.login_account.InviteCodeFragment"
+        android:label="InviteCodeFragment"
+        tools:layout="@layout/fragment_invitecode">
+
+        <action
+            android:id="@+id/action_inviteCodeFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+
+            android:id="@+id/action_inviteCodeFragment_to_evaluationFragment"
+            app:destination="@id/evaluationFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_inviteCodeFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.vitalflow.app.ui.auth.login_account.LoginFragment"
+        android:label="LoginFragment"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_createAccountFragment"
+            app:destination="@id/createAccountFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_loginFragment_to_evaluationFragment"
+            app:destination="@id/evaluationFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_loginFragment_to_recoverAccountFragment"
+            app:destination="@id/recoverAccountFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_loginFragment_to_splashFragment"
+            app:destination="@id/splashFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_loginFragment_to_spendYourDayFragment"
+            app:destination="@id/spendYourDayFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+
+        <action
+            android:id="@+id/action_loginFragment_to_registerUpdateFragment"
+            app:destination="@id/registerUpdateFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/createAccountFragment"
+        android:name="com.vitalflow.app.ui.auth.create_account.CreateAccountFragment"
+        android:label="CreateAccountFragment"
+        tools:layout="@layout/create_account_fragment">
+        <action
+            android:id="@+id/action_createAccountFragment_to_registerFragment"
+            app:destination="@id/registerFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_createAccountFragment_to_LoginFragment"
+            app:destination="@id/loginFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.vitalflow.app.ui.auth.register.RegisterFragment"
+        android:label="RegisterFragment"
+        tools:layout="@layout/register_fragment">
+        <action
+            android:id="@+id/action_registerFragment_to_recoverAccountFragment"
+            app:destination="@id/recoverAccountFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_registerFragment_to_createaccountfragment"
+            app:destination="@id/createAccountFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <argument
+            android:name="registerBeam"
+            app:argType="string"
+            app:nullable="true" />
+        <action
+            android:id="@+id/action_registerFragment_to_evaluationFragment"
+            app:destination="@id/evaluationFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_registerFragment_to_splashFragment"
+            app:destination="@id/splashFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_registerFragment_to_choosePlansFragment"
+            app:destination="@id/choosePlansFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_registerFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpToInclusive="true"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerUpdateFragment"
+        android:name="com.vitalflow.app.ui.auth.register.RegisterUpdateFragment"
+        android:label="RegisterUpdateFragment"
+        tools:layout="@layout/register_update_fragment">
+
+        <argument
+            android:name="registerBeam"
+            app:argType="string"
+            app:nullable="true" />
+
+        <action
+            android:id="@+id/action_registerUpdateFragment_to_choosePlansFragment"
+            app:destination="@id/choosePlansFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/recoverAccountFragment"
+        android:name="com.vitalflow.app.ui.auth.recover_account.RecoverAccountFragment"
+        android:label="RecoverAccountFragment"
+        tools:layout="@layout/recover_account_fragment">
+        <action
+            android:id="@+id/action_recoverAccountFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.vitalflow.app.ui.home.HomeFragment"
+        android:label="HomeFragment"
+        tools:layout="@layout/home_fragment">
+
+        <action
+            android:id="@+id/action_homeFragment_to_menuFragment"
+            app:destination="@id/menuFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_homeFragment_to_painAssessmentFragment"
+            app:destination="@id/painAssessmentFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_homeFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_homeFragment_to_omniRomIntroFragment"
+            app:destination="@id/omniRomIntroFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        
+        
+        <action
+            android:id="@+id/action_homeFragment_to_posturesummaryFragment"
+            app:destination="@id/postureSummaryFragmentUpdated"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_homeFragment_to_postureAnalysisFragment"
+            app:destination="@id/postureAnalysisFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_homeFragment_to_permissionsFragment"
+            app:destination="@id/permissionsFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        
+        <action
+            android:id="@+id/action_homeFragment_to_profileupdateFragment"
+            app:destination="@id/profileupdateFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileupdateFragment"
+        android:name="com.vitalflow.app.ui.home.profile.ProfileupdateFragment"
+        android:label="ProfileFragment"
+        tools:layout="@layout/profileupdate_fragment">
+        <action
+            android:id="@+id/action_profileFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_profileFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"
+            app:popUpToInclusive="true" />
+    </fragment>
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.vitalflow.app.ui.home.evaluation.intro.SplashScreenFragment"
+        android:label="SplashScreenFragment"
+        tools:layout="@layout/fragment_splash_screen">
+        <action
+            android:id="@+id/action_splashFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+    </fragment>
+    
+    <fragment
+        android:id="@+id/evaluationFragment"
+        android:name="com.vitalflow.app.ui.home.evaluation.intro.EvaluationFragment"
+        android:label="EvaluationFragment"
+        tools:layout="@layout/fragment_evaluation">
+
+
+        <action
+            android:id="@+id/action_evaluationFragment_to_painAssessmentFragment"
+            app:destination="@id/painAssessmentFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+    </fragment>
+
+<fragment
+android:id="@+id/menuFragment"
+android:name="com.vitalflow.app.ui.home.menu.MenuFragment"
+android:label="MenuFragment"
+tools:layout="@layout/menu_fragment">
+    <action
+        android:id="@+id/action_menuFragment_to_evaluationListFragment"
+        app:destination="@id/evaluationListFragment"
+        app:enterAnim="@anim/enter_from_right"
+        app:exitAnim="@anim/exit_to_left"
+        app:popEnterAnim="@anim/enter_from_left"
+        app:popExitAnim="@anim/exit_to_right"/>
+    <action
+        android:id="@+id/action_menuFragment_to_themeFragment"
+        app:destination="@id/themeFragment"
+        app:enterAnim="@anim/enter_from_right"
+        app:exitAnim="@anim/exit_to_left"
+        app:popEnterAnim="@anim/enter_from_left"
+        app:popExitAnim="@anim/exit_to_right" />
+    <action
+        android:id="@+id/action_menuFragment_to_homeFragment"
+        app:destination="@id/homeFragment"
+        app:popUpToInclusive="true"
+        app:enterAnim="@anim/enter_from_right"
+        app:exitAnim="@anim/exit_to_left"
+        app:popEnterAnim="@anim/enter_from_left"
+        app:popExitAnim="@anim/exit_to_right"/>
+    <action
+        android:id="@+id/action_menuFragment_to_painAssessmentFragment"
+        app:destination="@id/painAssessmentFragment"
+        app:enterAnim="@anim/enter_from_right"
+        app:exitAnim="@anim/exit_to_left"
+        app:popEnterAnim="@anim/enter_from_left"
+        app:popExitAnim="@anim/exit_to_right"/>
+    <action
+        android:id="@+id/action_menuFragment_to_loginFragment"
+        app:destination="@id/loginFragment"
+        app:popUpToInclusive="true"
+        app:enterAnim="@anim/enter_from_right"
+        app:exitAnim="@anim/exit_to_left"
+        app:popEnterAnim="@anim/enter_from_left"
+        app:popExitAnim="@anim/exit_to_right"/>
+    <action
+        android:id="@+id/action_menuFragment_to_omniSummaryFragment"
+        app:destination="@id/omniSummaryFragment"
+        app:enterAnim="@anim/enter_from_right"
+        app:exitAnim="@anim/exit_to_left"
+        app:popEnterAnim="@anim/enter_from_left"
+        app:popExitAnim="@anim/exit_to_right"/>
+    
+    <action
+        android:id="@+id/action_menuFragment_to_omniRomIntroFragment"
+        app:destination="@id/omniRomIntroFragment"
+        app:enterAnim="@anim/enter_from_right"
+        app:exitAnim="@anim/exit_to_left"
+        app:popEnterAnim="@anim/enter_from_left"
+        app:popExitAnim="@anim/exit_to_right"/>
+    
+    <action
+        android:id="@+id/action_menuFragment_to_surveyFragment"
+        app:destination="@id/SurveyFragment"
+        app:enterAnim="@anim/enter_from_right"
+        app:exitAnim="@anim/exit_to_left"
+        app:popEnterAnim="@anim/enter_from_left"
+        app:popExitAnim="@anim/exit_to_right"/>
+    
+    <action
+        android:id="@+id/action_menuFragment_to_PostureSummaryFragment"
+        app:destination="@id/postureSummaryFragmentUpdated"
+        app:enterAnim="@anim/enter_from_right"
+        app:exitAnim="@anim/exit_to_left"
+        app:popEnterAnim="@anim/enter_from_left"
+        app:popExitAnim="@anim/exit_to_right"/>
+    
+    
+
+    <action
+        android:id="@+id/action_menuFragment_to_omniromCapturesFragment"
+        app:destination="@id/omniromCapturesFragment"
+        app:enterAnim="@anim/enter_from_right"
+        app:exitAnim="@anim/exit_to_left"
+        app:popEnterAnim="@anim/enter_from_left"
+        app:popExitAnim="@anim/exit_to_right"/>
+    <action
+        android:id="@+id/action_menuFragment_to_postureCapturesFragment"
+        app:destination="@id/postureCapturesFragment"
+        app:enterAnim="@anim/enter_from_right"
+        app:exitAnim="@anim/exit_to_left"
+        app:popEnterAnim="@anim/enter_from_left"
+        app:popExitAnim="@anim/exit_to_right"/>
+</fragment>
+
+    <fragment
+        android:id="@+id/painAssessmentFragment"
+        android:name="com.vitalflow.app.ui.home.evaluation.painassessment.PainAssessmentFragment"
+        android:label="PainAssessmentFragment"
+        tools:layout="@layout/fragment_pain_assessment">
+
+        <action
+            android:id="@+id/action_painAssessmentFragment_to_healthSignsFragment"
+            app:destination="@id/healthSignsFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_painAssessmentFragment_to_plansFragment"
+            app:destination="@id/plansFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"
+            app:popUpToInclusive="true" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/medicalFragment"
+        android:name="com.vitalflow.app.ui.home.evaluation.medicalhistory.MedicalFragment"
+        android:label="MedicalFragment"
+        tools:layout="@layout/medical_history_fragment">
+
+        <argument
+            android:name="evaluateRequest"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_medicalFragment_to_painAssessmentFragment"
+            app:destination="@id/painAssessmentFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_medicalFragment_to_evaluationListFragment"
+            app:destination="@id/evaluationListFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_medicalFragment_to_goalsFragment"
+            app:destination="@id/goalsFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"/>
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/healthSignsFragment"
+        android:name="com.vitalflow.app.ui.home.evaluation.healthsigns.HealthSignsFragment"
+        android:label="HealthSignsFragment"
+        tools:layout="@layout/health_signs_fragment">
+        <argument
+            android:name="evaluateRequest"
+            app:argType="string"
+            app:nullable="true" />
+
+        <action
+            android:id="@+id/action_healthSignsFragment_to_medicalFragment"
+            app:destination="@id/medicalFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/evaluationListFragment"
+        android:name="com.vitalflow.app.ui.home.evaluation.evaluationsummary.EvaluatonListFragment"
+        android:label="EvaluatonListFragment"
+        tools:layout="@layout/evaluation_list_fragment">
+
+
+        <action
+            android:id="@+id/action_evaluationListFragment_to_evaluationDetailsFragment"
+            app:destination="@id/evaluationDetailsFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_evaluationListFragment_to_menuFragment"
+            app:destination="@id/menuFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_evaluationListFragment_to_goalsFragment"
+            app:destination="@id/goalsFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/evaluationDetailsFragment"
+        android:name="com.vitalflow.app.ui.home.evaluation.evaluationsummary.EvaluatonDetailsFragment"
+        android:label="evaluationDetailsFragment"
+        tools:layout="@layout/evaluation_details_fragment">
+        <argument
+            android:name="evaluation"
+            app:argType="string"
+            app:nullable="true" />
+
+        <action
+            android:id="@+id/action_evaluationDetailsFragment_to_evaluationListFragment"
+            app:destination="@id/evaluationListFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+
+    </fragment>
+    <fragment
+        android:id="@+id/omniROMFragment"
+        android:name="com.vitalflow.app.ui.home.omnirom.rom_menu.OmniROMFragment"
+        android:label="OmniROMFragment"
+        tools:layout="@layout/omnir_rom_fragment">
+
+        <action
+            android:id="@+id/action_omniROMFragment_to_omniRomStatusFragment"
+            app:destination="@id/omniRomStatusFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_omniROMFragment_to_permissionsFragment"
+            app:destination="@id/permissionsFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_omniROMFragment_to_excerciseListFragment"
+            app:destination="@id/excerciseListFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_omniROMFragment_to_tutorialFragment"
+            app:destination="@id/tutorialFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_omniROMFragment_to_omniRomBodyPointsFragment"
+            app:destination="@id/omniRomBodyPointsFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_omniROMFragment_to_omniRomIntroFragment"
+            app:destination="@id/omniRomIntroFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_omniROMFragment_to_datesFragment"
+            app:destination="@id/datesFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_omniROMFragment_to_choosePlansIntakeFragment"
+            app:destination="@id/choosePlansIntakeFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_omniROMFragment_to_expandedCameraFragment"
+            app:destination="@id/expandedCameraFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+    </fragment>
+    <fragment
+        android:id="@+id/omniRomBodyPointsFragment"
+        android:name="com.vitalflow.app.ui.home.omnirom.bodypoints.OmniRomBodyPointsFragment"
+        android:label="OmniRomBodyPointsFragment"
+        tools:layout="@layout/omnirom_bodypoints_fragment">
+        <action
+            android:id="@+id/action_omniRomBodyPointsFragment_to_omniROMFragment"
+            app:destination="@id/omniROMFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_omniRomBodyPointsFragment_to_permissionsFragment"
+            app:destination="@id/permissionsFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_omniRomBodyPointsFragment_to_postureAnalysisFragment"
+            app:destination="@id/postureAnalysisFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_omniRomBodyPointsFragment_to_omniRomIntroFragment"
+            app:destination="@id/omniRomIntroFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+    </fragment>
+    <fragment
+        android:id="@+id/omniRomIntroFragment"
+        android:name="com.vitalflow.app.ui.home.omnirom.intro.OmniRomIntroFragment"
+        android:label="OmniRomIntroFragment"
+        tools:layout="@layout/omnirom_intro_fragment">
+        <action
+            android:id="@+id/action_omniRomIntroFragment_to_omniRomBodyPointsFragment"
+            app:destination="@id/omniRomBodyPointsFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_omniRomIntroFragment_to_menuFragment"
+            app:destination="@id/menuFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_omniRomIntroFragment_to_omniROMFragment"
+            app:destination="@id/omniROMFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_omniRomIntroFragment_to_postureAnalysisFragment"
+            app:destination="@id/postureAnalysisFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_omniRomIntroFragment_to_permissionFragment"
+            app:destination="@id/permissionsFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_omniRomIntroFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+    </fragment>
+    <fragment
+        android:id="@+id/omniRomStatusFragment"
+        android:name="com.vitalflow.app.ui.home.omnirom.status.OmniRomStatusFragment"
+        android:label="OmniRomStatusFragment"
+        tools:layout="@layout/omnirom_status_fragment">
+        <argument
+            android:name="timer"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="patientResultsBeam"
+            app:argType="string"
+            app:nullable="true" />
+
+        <argument
+            android:name="currentProgramBeam"
+            app:argType="string"
+            app:nullable="true" />
+        <action
+            android:id="@+id/action_omniRomStatusFragment_to_permissionsFragment"
+            app:destination="@id/permissionsFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_omniRomStatusFragment_to_omniSummaryFragment"
+            app:destination="@id/omniSummaryFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_omniRomStatusFragment_to_choosePlansIntakeFragment"
+            app:destination="@id/choosePlansIntakeFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+    </fragment>
+    <fragment
+        android:id="@+id/omniSummaryFragment"
+        android:name="com.vitalflow.app.ui.home.omnirom.summary.OmniSummaryFragment"
+        android:label="OmniSummaryFragment"
+        tools:layout="@layout/fragment_omni_summary">
+        <action
+            android:id="@+id/action_omnisummaryFragment_to_menuFragment"
+            app:destination="@id/menuFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_omnisummaryFragment_to_datesFragment"
+            app:destination="@id/datesFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+    </fragment>
+    
+
+    <fragment
+        android:id="@+id/permissionsFragment"
+        android:name="com.vitalflow.app.ui.home.common.PermissionsFragment"
+        android:label="PermissionsFragment">
+        <argument
+            android:name="type"
+            app:argType="string"
+            app:nullable="true" />
+        <action
+            android:id="@+id/action_permissionsFragment_to_omniROMFragment"
+            app:destination="@id/omniROMFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_permissionsFragment_to_postureAnalysisFragment"
+            app:destination="@id/postureAnalysisFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/excerciseListFragment"
+        android:name="com.vitalflow.app.ui.home.omnirom.rom_menu.ExcerciseListFragment"
+        android:label="ExcerciseListFragment"
+        tools:layout="@layout/exerciselist_fragment">
+        <action
+            android:id="@+id/action_excerciseListFragment_to_tutorialFragment"
+            app:destination="@id/tutorialFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_excerciseListFragment_to_omniROMFragment"
+            app:destination="@id/omniROMFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_excerciseListFragment_to_omniRomBodyPointsFragment"
+            app:destination="@id/omniRomBodyPointsFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_excerciseListFragment_to_omniRomIntroFragment"
+            app:destination="@id/omniRomIntroFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_excerciseListFragment_to_datesFragment"
+            app:destination="@id/datesFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/tutorialFragment"
+        android:name="com.vitalflow.app.ui.home.omnirom.rom_menu.TutorialFragment"
+        android:label="TutorialFragment"
+        tools:layout="@layout/tutorial_fragment">
+        <action
+            android:id="@+id/action_tutorialFragment_to_omniROMFragment"
+            app:destination="@id/omniROMFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/importantNoticeFragment"
+        android:name="com.vitalflow.app.ui.home.letsmove.startsession.miniscreens.ImportantNoticeFragment"
+        android:label="fragment_important_notice"
+        tools:layout="@layout/fragment_important_notice">
+        <action
+            android:id="@+id/action_importantNoticeFragment_to_dashboardFragment"
+            app:destination="@id/homeFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_importantNoticeFragment_to_painscalefragment"
+            app:destination="@id/painscalefragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/painscalefragment"
+        android:name="com.vitalflow.app.ui.home.letsmove.startsession.miniscreens.PainScaleFragment"
+        android:label="PainscaleFragment"
+        tools:layout="@layout/fragment_pain_scale">
+        <action
+            android:id="@+id/action_painFragment_to_importantNoticeFragment"
+            app:destination="@id/importantNoticeFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        
+    </fragment>
+    <fragment
+        android:id="@+id/conditionfragment"
+        android:name="com.vitalflow.app.ui.home.letsmove.startsession.miniscreens.ConditionFragment"
+        android:label="conditionFragment"
+        tools:layout="@layout/fragment_condition">
+        <action
+            android:id="@+id/action_conditionfragment_to_injuryfragment"
+            app:destination="@id/injuryfragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_conditionfragment_to_painscalefragment"
+            app:destination="@id/painscalefragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"
+            app:popUpToInclusive="true" />
+
+    </fragment>
+
+
+    <fragment
+        android:id="@+id/injuryfragment"
+        android:name="com.vitalflow.app.ui.home.letsmove.startsession.miniscreens.InjuryFragment"
+        android:label="injuryFragment"
+        tools:layout="@layout/fragment_injury">
+        <action
+            android:id="@+id/action_injuryfragment_to_injurytermfragment"
+            app:destination="@id/injurytermfragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_injuryfragment_to_camerafragment"
+            app:destination="@id/cameraFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_injuryfragment_to_conidtionFragment"
+            app:destination="@id/conditionfragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/injurytermfragment"
+        android:name="com.vitalflow.app.ui.home.letsmove.startsession.miniscreens.InjuryTermFragment"
+        android:label="injurytermFragment"
+        tools:layout="@layout/fragment_injury_term">
+        <action
+            android:id="@+id/action_injurytermfragment_to_painassessmentfragment"
+            app:destination="@id/painAssessmentFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_injurytermfragment_to_camerafragment"
+            app:destination="@id/cameraFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_injurytermfragment_to_injuryfragment"
+            app:destination="@id/injuryfragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+    </fragment>
+
+
+    <fragment
+        android:id="@+id/cameraFragment"
+        android:name="com.vitalflow.app.ui.home.letsmove.startsession.camera.CameraFragment"
+        android:label="Camera">
+        
+        
+
+        <action
+            android:id="@+id/action_cameraFragment_to_difficultyFragment"
+            app:destination="@id/difficultyFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_cameraFragment_to_injuryfragment"
+            app:destination="@id/injuryfragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_cameraFragment_to_cameraVideoFragment"
+            app:destination="@id/cameraVideoFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_cameraFragment_to_injurytermfragment"
+            app:destination="@id/injurytermfragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_cameraFragment_to_expandedCameraFragment"
+            app:destination="@id/expandedCameraFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+    </fragment>
+    <fragment
+        android:id="@+id/cameraVideoFragment"
+        android:name="com.vitalflow.app.ui.home.letsmove.startsession.camera.CameraVideoFragment"
+        android:label="CameraVideoFragment"
+        tools:layout="@layout/fragment_camera_video">
+        <argument
+            android:name="videoUrl"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="exerciseTitle"
+            app:argType="string" />
+    </fragment>
+    <fragment
+        android:id="@+id/expandedCameraFragment"
+        android:name="com.vitalflow.app.ui.home.letsmove.startsession.camera.ExpandedCameraFragment"
+        android:label="ExpandedCameraFragment"
+        tools:layout="@layout/fragment_expanded_camera">
+        <argument
+            android:name="videoUri"
+            app:argType="string"
+            app:nullable="true" />
+    </fragment>
+
+    
+
+    
+
+    
+
+    
+    <fragment
+        android:id="@+id/ProgramVideosFragment"
+        android:name="com.vitalflow.app.ui.home.letsmove.program_summary.ProgramVideosFragment"
+        android:label="Programvideosfragment">
+
+    </fragment>
+    <fragment
+        android:id="@+id/SurveyFragment"
+        android:name="com.vitalflow.app.ui.home.survey.survey_summary.SurveyFragment"
+        android:label="Surveyfragment">
+        <action
+            android:id="@+id/action_SurveyFragment_to_menuFragment"
+            app:destination="@id/menuFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_SurveyFragment_to_surveydetailFragment"
+            app:destination="@id/SurveyDetailFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+
+    </fragment>
+    <fragment
+        android:id="@+id/SurveyDetailFragment"
+        android:name="com.vitalflow.app.ui.home.survey.survey_summary.SurveyDetailFragment"
+        android:label="SurveyDetailfragment">
+        <action
+            android:id="@+id/action_SurveyDetailsFragment_to_menuFragment"
+            app:destination="@id/menuFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_SurveyDetailsFragment_to_surveyactivityFragment"
+            app:destination="@id/SurveyActivityFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+    </fragment>
+    <fragment
+        android:id="@+id/SurveyActivityFragment"
+        android:name="com.vitalflow.app.ui.home.survey.survey_summary.SurveyActivityFragment"
+        android:label="SurveyActivityfragment" />
+
+
+    <fragment
+        android:id="@+id/difficultyFragment"
+        android:name="com.vitalflow.app.ui.home.letsmove.startsession.endscreens.DifficultyFragment"
+        android:label="DifficultyFragment"
+        tools:layout="@layout/fragment_difficulty">
+
+        <argument
+            android:name="sessionId"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="exercideId"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="video"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="isLastExercise"
+            app:argType="boolean" />
+        <action
+            android:id="@+id/action_difficultyFragment_to_cameraFragment"
+            app:destination="@id/cameraFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        
+        <action
+            android:id="@+id/action_difficultyFragment_to_injuryfragment"
+            app:destination="@id/injuryfragment"
+
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+    </fragment>
+    
+    
+    <fragment
+        android:id="@+id/surveyQuestionFragment"
+        android:name="com.vitalflow.app.ui.home.survey.survey_list.SurveyQuestionFragment"
+        android:label="SurveyQuestionFragment">
+        <action
+            android:id="@+id/action_surveyQuestionFragment_to_SurveyFragment"
+            app:destination="@id/SurveyFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+    </fragment>
+    
+
+    <navigation
+        android:id="@+id/chartSection"
+        app:startDestination="@id/chartFragment">
+
+        <argument
+            android:name="session_id"
+            app:argType="string" />
+
+        <argument
+            android:name="item_exerciseId"
+            app:argType="string" />
+
+    <fragment
+        android:id="@+id/chartFragment"
+        android:name="com.vitalflow.app.ui.home.omnirom.results.ChartBottomSheetFragment"
+        android:label="Chart"
+        tools:layout="@layout/fragment_chart_bottom_sheet">
+        <action
+            android:id="@+id/action_chartFragment_to_datesFragment"
+            app:destination="@id/datesFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"
+            app:popUpToInclusive="true" />
+    </fragment>
+    <fragment
+        android:id="@+id/scoreFragment"
+        android:name="com.vitalflow.app.ui.home.omnirom.results.ScoreFragment"
+        android:label="Score"
+        tools:layout="@layout/fragment_score">
+        <action
+            android:id="@+id/action_scoreFragment_to_datesFragment"
+            app:destination="@id/datesFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"
+            app:popUpToInclusive="true" />
+    </fragment>
+    <fragment
+        android:id="@+id/mobilityFragment"
+        android:name="com.vitalflow.app.ui.home.omnirom.results.MobilityFragment"
+        android:label="Mobility"
+        tools:layout="@layout/fragment_mobility">
+        <action
+            android:id="@+id/action_mobilityFragment_to_datesFragment"
+            app:destination="@id/datesFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_mobilityFragment_to_expandedScreenshotBottomSheetFragment"
+            app:destination="@id/expandedScreenshotBottomSheetFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+    </fragment>
+    </navigation>
+
+    <fragment
+        android:id="@+id/activityStreamVideoFragment"
+        android:name="com.vitalflow.app.ui.home.activity_stream.ActivityStreamVideoFragment"
+        android:label="ActivityStreamVideoFragment"
+        tools:layout="@layout/activitystream_video_fragment" />
+
+    <fragment
+        android:id="@+id/activityStreamImageFragment"
+        android:name="com.vitalflow.app.ui.home.activity_stream.ActivityStreamImageFragment"
+        android:label="ActivityStreamImageFragment"
+        tools:layout="@layout/activitystream_image_fragment" />
+
+
+    <fragment
+        android:id="@+id/postureSummaryFragmentUpdated"
+        android:name="com.vitalflow.app.ui.home.omnirom.posture_summary.PostureSummaryFragment"
+        android:label="PostureSummaryFragment"
+        tools:layout="@layout/fragment_posture_summary_updated">
+        <action
+            android:id="@+id/action_postureSummaryFragmentUpdated_to_postureSummaryHomeFragment"
+            app:destination="@id/postureSummaryHomeFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <action
+            android:id="@+id/action_posturesummaryFragmentUpdated_to_menuFragment"
+            app:destination="@id/menuFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/themeFragment"
+        android:name="com.vitalflow.app.ui.home.theme.ThemeFragment"
+        android:label="ThemeFragment"
+        tools:layout="@layout/fragment_theme">
+        <action
+            android:id="@+id/action_ThemeFragment_to_menuFragment"
+            app:destination="@id/menuFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/postureSummaryHomeFragment"
+        android:name="com.vitalflow.app.ui.home.omnirom.posture_summary.result.PostureSummaryHomeFragment"
+        android:label="PostureSummaryHomeFragment"
+        tools:layout="@layout/fragment_posture_summary_home">
+        <action
+            android:id="@+id/action_postureSummaryHomeFragment_to_postureSummaryFragmentUpdated"
+            app:destination="@id/postureSummaryFragmentUpdated"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <argument
+            android:name="sessionId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/postureSummaryResultFragment"
+        android:name="com.vitalflow.app.ui.home.omnirom.posture_summary.result.PostureSummaryResultFragment"
+        android:label="PostureSummaryResultFragment"
+        tools:layout="@layout/fragment_posture_summary_result">
+        <action
+            android:id="@+id/action_postureSummaryResultFragment_to_postureSummaryFragmentUpdated"
+            app:destination="@id/postureSummaryFragmentUpdated"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <argument
+            android:name="sessionId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/postureSummaryActionPlanFragment"
+        android:name="com.vitalflow.app.ui.home.omnirom.posture_summary.result.PostureSummaryActionPlanFragment"
+        android:label="PostureSummaryActionPlanFragment"
+        tools:layout="@layout/fragment_posture_summary_action_plan">
+        <action
+            android:id="@+id/action_postureSummaryActionPlanFragment_to_postureSummaryFragmentUpdated"
+            app:destination="@id/postureSummaryFragmentUpdated"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+        <argument
+            android:name="sessionId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/postureresultFragment"
+        android:name="com.vitalflow.app.ui.home.omnirom.posture_summary.PostureResultFragment"
+        android:label="PostureResultFragment"
+        tools:layout="@layout/fragment_posture_result">
+        <argument
+            android:name="sessionId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/postureAnalysisFragment"
+        android:name="com.vitalflow.app.ui.home.omnirom.postureanalysis.PostureAnalysisFragment"
+        android:label="PostureAnalysisFragment"
+        tools:layout="@layout/posture_analysis_fragment">
+
+        <action
+            android:id="@+id/action_postureAnalysisFragment_to_posturesummaryFragment"
+            app:destination="@id/postureSummaryFragmentUpdated"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_postureAnalysisFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_postureAnalysisFragment_to_choosePlansIntakeFragment"
+            app:destination="@id/choosePlansIntakeFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/datesFragment"
+        android:name="com.vitalflow.app.ui.home.omnirom.results.DatesFragment"
+        android:label="Dates Fragment"
+        tools:layout="@layout/posture_analysis_fragment">
+        <argument
+            android:name="daum"
+            app:argType="string" />
+        <argument
+            android:name="sessionId"
+            app:argType="string"
+            app:nullable="true"/>
+        <action
+            android:id="@+id/action_datesFragment_to_permissionsFragment"
+            app:destination="@id/permissionsFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_datesFragment_to_summaryFragment"
+            app:destination="@id/omniSummaryFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"/>
+
+        <action
+            android:id="@+id/action_datesFragment_to_chartFragment"
+            app:destination="@id/chartSection"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"
+            />
+    </fragment>
+
+    <fragment
+        android:id="@+id/expandedScreenshotBottomSheetFragment"
+        android:name="com.vitalflow.app.ui.home.omnirom.screenshot.ExpandedScreenshotBottomSheetFragment"
+        android:label="Expanded Screenshot Fragment"
+        tools:layout="@layout/posture_analysis_fragment">
+        <argument
+            android:name="imageUrl"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="romResultId"
+            app:argType="string"
+            app:nullable="true" />
+
+        <argument
+            android:name="patientResult"
+            app:argType="string"
+            app:nullable="true"/>
+
+        <argument
+            android:name="exerciseName"
+            app:argType="string"
+            app:nullable="true"/>
+
+        <argument
+            android:name="exerciseValue"
+            app:argType="string"
+            app:nullable="true"/>
+
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/choosePlansFragment"
+        android:name="com.vitalflow.app.ui.home.intake.ChoosePlansFragment"
+        android:label="choosePlansFragment"
+        tools:layout="@layout/choose_plans_fragment">
+
+        <action
+            android:id="@+id/action_choosePlansFragment_to_registerFragment"
+            app:destination="@id/registerFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_choosePlansFragment_to_plansFragment"
+            app:destination="@id/plansFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_choosePlansFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpToInclusive="true"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"/>
+
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/plansFragment"
+        android:name="com.vitalflow.app.ui.home.intake.PlansFragment"
+        android:label="plansFragment"
+        tools:layout="@layout/plans_fragment">
+
+        <action
+            android:id="@+id/action_plansFragment_to_choosePlansFragment"
+            app:destination="@id/choosePlansFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_plansFragment_to_preconditionsFragment"
+            app:destination="@id/preconditionsFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_plansFragment_to_painAssesmentFragment"
+            app:destination="@id/painAssessmentFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+
+        <action
+            android:id="@+id/action_plansFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpToInclusive="true"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"/>
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/preconditionsFragment"
+        android:name="com.vitalflow.app.ui.home.intake.PreconditionsFragment"
+        android:label="preconditionsFragment"
+        tools:layout="@layout/preconditions_fragment">
+
+
+        <action
+            android:id="@+id/action_preconditionsFragment_to_plansFragment"
+            app:destination="@id/plansFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_preconditionsFragment_to_goalsFragment"
+            app:destination="@id/goalsFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_preconditionsFragment_to_choosePlansIntakeFragment"
+            app:destination="@id/choosePlansIntakeFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_preconditionsFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"/>
+
+        <action
+            android:id="@+id/action_preconditionsFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpToInclusive="true"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/goalsFragment"
+        android:name="com.vitalflow.app.ui.home.intake.GoalsFragment"
+        android:label="goalsFragment"
+        tools:layout="@layout/goals_fragment">
+
+        <action
+            android:id="@+id/action_goalsFragment_to_preconditionsFragment"
+            app:destination="@id/preconditionsFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_goalsFragment_to_spendYourDayFragment"
+            app:destination="@id/spendYourDayFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_goalsFragment_to_painAssessmentFragment"
+            app:destination="@id/painAssessmentFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_goalsFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpToInclusive="true"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"/>
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/spendYourDayFragment"
+        android:name="com.vitalflow.app.ui.home.intake.SpendYourDayFragment"
+        android:label="spendYourDayFragment"
+        tools:layout="@layout/spendyourday_fragment">
+
+        <action
+            android:id="@+id/action_spendYourDayFragment_to_goalsFragment"
+            app:destination="@id/goalsFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right" />
+
+        <action
+            android:id="@+id/action_spendYourDayFragment_to_choosePlansIntakeFragment"
+            app:destination="@id/choosePlansIntakeFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"
+            app:popUpToInclusive="true" />
+
+        <action
+            android:id="@+id/action_spendYourDayFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"/>
+
+        <action
+            android:id="@+id/action_spendYourDayFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpToInclusive="true"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/choosePlansIntakeFragment"
+        android:name="com.vitalflow.app.ui.home.intake.ChoosePlansIntakeFragment"
+        android:label="choosePlansIntakeFragment"
+        tools:layout="@layout/chooseplans_intake_fragment">
+
+        <action
+            android:id="@+id/action_choosePlansIntakeFragment_to_spendYourDayFragment"
+            app:destination="@id/spendYourDayFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"
+            app:popUpToInclusive="true" />
+
+        <action
+            android:id="@+id/action_choosePlansIntakeFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"
+            app:popUpToInclusive="true" />
+
+        <action
+            android:id="@+id/action_choosePlansIntakeFragment_to_permissionsFragment"
+            app:destination="@id/permissionsFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"
+            app:popUpToInclusive="true" />
+
+        <action
+            android:id="@+id/action_choosePlansIntakeFragment_to_preconditionsFragment"
+            app:destination="@id/preconditionsFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"
+            app:popUpToInclusive="true" />
+
+        <action
+            android:id="@+id/action_choosePlansIntakeFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpToInclusive="true"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"/>
+
+    </fragment>
+    <fragment
+        android:id="@+id/omniromCapturesFragment"
+        android:name="com.vitalflow.app.ui.home.omnirom.omniromcaptures.OmniRomCapturesFragment"
+        android:label="omniromCapturesFragment"
+        tools:layout="@layout/omniromcaptures_fragment">
+
+    <action
+        android:id="@+id/action_omniromCapturesFragment_to_omniRomCapturesDetailsFragment"
+        app:destination="@id/omniRomCapturesDetailsFragment"
+        app:enterAnim="@anim/enter_from_right"
+        app:exitAnim="@anim/exit_to_left"
+        app:popEnterAnim="@anim/enter_from_left"
+        app:popExitAnim="@anim/exit_to_right"/>
+
+        <action
+            android:id="@+id/action_omniromCapturesFragment_to_menuFragment"
+            app:destination="@id/menuFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"/>
+
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/omniRomCapturesDetailsFragment"
+        android:name="com.vitalflow.app.ui.home.omnirom.omniromcaptures.OmniRomCapturesDetailsFragment"
+        android:label="OmniRomCapturesDetailsFragment"
+        tools:layout="@layout/omniromcaptures_details_fragment">
+
+        <action
+            android:id="@+id/action_omniRomCapturesDetailsFragment_to_omniromCapturesFragment"
+            app:destination="@id/omniromCapturesFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"/>
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/postureCapturesFragment"
+        android:name="com.vitalflow.app.ui.home.omnirom.posturecaptures.PostureCapturesFragment"
+        android:label="PostureCapturesFragment"
+        tools:layout="@layout/posturecaptures_fragment">
+
+        <action
+            android:id="@+id/action_postureCapturesFragment_to_postureCapturesDetailsFragment"
+            app:destination="@id/postureCapturesDetailsFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"/>
+
+        <action
+            android:id="@+id/action_postureCapturesFragment_to_menuFragment"
+            app:destination="@id/menuFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"/>
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/postureCapturesDetailsFragment"
+        android:name="com.vitalflow.app.ui.home.omnirom.posturecaptures.PostureCapturesDetailsFragment"
+        android:label="PostureCapturesDetailsFragment"
+        tools:layout="@layout/posturecaptures_details_fragment">
+        <action
+            android:id="@+id/action_postureCapturesDetailsFragment_to_postureCapturesFragment"
+            app:destination="@id/postureCapturesFragment"
+            app:enterAnim="@anim/enter_from_right"
+            app:exitAnim="@anim/exit_to_left"
+            app:popEnterAnim="@anim/enter_from_left"
+            app:popExitAnim="@anim/exit_to_right"/>
+    </fragment>
+</navigation>
+
+

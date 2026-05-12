@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="data"
+            type="com.vitalflow.app.data.model.response.OmniROMProgramResponse.Exercise" />
+
+        <import type="android.view.View"/>
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="@dimen/_5dp"
+        android:background="?attr/bgStartScanExerciseList"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:paddingHorizontal="@dimen/_10dp"
+            android:paddingVertical="@dimen/_10dp"
+            android:id="@+id/clList"
+            tools:visibility="visible"
+            android:visibility="@{data.isClicked ? View.GONE : View.VISIBLE}">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:layout_width="@dimen/_60dp"
+                android:layout_height="@dimen/_60dp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                android:id="@+id/ivScreenshot"
+                android:src="@drawable/ic_excercise"
+                app:shapeAppearance="@style/ImageShapeAppearanceStyle"
+                />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toTopOf="@+id/ivScreenshot"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/ivScreenshot"
+                app:layout_constraintBottom_toBottomOf="@+id/ivScreenshot">
+
+                <TextView
+                    android:id="@+id/tvExerciseNameC"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:text='@{data.OmniRomExerciseId.name != null ? data.OmniRomExerciseId.name : data.OmniRomExerciseId.description}'
+                    tools:text="Right shoulder flexion"
+                    android:theme="@style/textview_inter_bold_16"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    />
+
+                <TextView
+                    android:id="@+id/tvDescription"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:text='@{data.OmniRomExerciseId.description != null ? data.OmniRomExerciseId.description : ""}'
+                    tools:text="Description"
+                    android:maxLines="1"
+                    android:theme="@style/textview_d2d2d2"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvExerciseNameC"
+                    />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:paddingHorizontal="@dimen/_10dp"
+            android:paddingVertical="@dimen/_10dp"
+            android:id="@+id/clDetails"
+            tools:visibility="gone"
+            android:visibility="@{data.isClicked ? View.VISIBLE : View.GONE}">
+            <FrameLayout
+                android:id="@+id/videoOverlay"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_200dp"
+                android:background="#80000000"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:gravity="center">
+
+                <ImageView
+                    android:id="@+id/ivReplay"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_replay"
+                    android:layout_gravity="center" />
+
+            </FrameLayout>
+            <androidx.media3.ui.PlayerView
+                android:id="@+id/videoView"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_200dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/videoOverlay"
+                />
+
+            <!-- Add the progress indicator here -->
+            <ProgressBar
+                android:id="@+id/videoLoader"
+                android:layout_width="@dimen/_48dp"
+                android:layout_height="@dimen/_48dp"
+                android:indeterminateTint="?attr/bgDefault"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="@id/videoView"
+                app:layout_constraintEnd_toEndOf="@id/videoView"
+                app:layout_constraintTop_toTopOf="@id/videoView"
+                app:layout_constraintBottom_toBottomOf="@id/videoView" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@+id/videoView"
+                app:layout_constraintStart_toStartOf="parent"
+                >
+
+                <TextView
+                    android:id="@+id/tvExerciseNameD"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text='@{data.OmniRomExerciseId.name != null ? data.OmniRomExerciseId.name : data.OmniRomExerciseId.description}'
+                    android:layout_marginTop="@dimen/_10dp"
+                    tools:text="Right shoulder flexion"
+                    android:theme="@style/textview_inter_bold_16"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    />
+
+                <TextView
+                    android:id="@+id/tvDetails"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@{data.OmniRomExerciseId.description}"
+                    android:layout_marginTop="@dimen/_5dp"
+                    tools:text="@string/shoulder_flexion_refers_to_the_movement_of_the_arm_as_it_is_raised_forward_and_upward_in_front_of_the_body_the_range_of_motion_for_shoulder_flexion_typically_extends_from_0_arm_by_the_side_to_about_180_arm_fully_raised_overhead"
+                    android:theme="@style/textview_inter_regular_12sp"
+                    app:layout_constraintStart_toEndOf="@+id/tvExerciseNameD"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvExerciseNameD"
+                    />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>
+

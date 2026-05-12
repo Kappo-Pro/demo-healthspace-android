@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="data"
+            type="com.vitalflow.app.data.model.response.OmniROMProgramResponse.ScanData" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        tools:theme="@style/Theme.VitalFlow.Default"
+      >
+
+<!--        android:background="?attr/selectableItemBackground"-->
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvBodyPart"
+            style="@style/textview_inter_bold_16"
+            android:paddingVertical="@dimen/_10dp"
+
+            android:textSize="@dimen/_12sp"
+            android:layout_width="match_parent"
+            android:textAlignment="center"
+            android:text="@{data.title}"
+            android:background="@{data.isSelected ? @color/color_33E6E0F2_translucent : @android:color/transparent}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="HardcodedText"
+            tools:text="@string/upper_right" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+

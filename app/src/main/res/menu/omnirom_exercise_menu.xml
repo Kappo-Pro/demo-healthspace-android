@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+<!--    <item-->
+<!--        android:id="@+id/tutorialFragment"-->
+<!--        android:title="Tutorials"-->
+<!--        android:icon="@drawable/ic_play_square"-->
+<!--        app:showAsAction="always" />-->
+
+    <item
+        android:id="@+id/excerciseListFragment"
+        android:title="Excercise"
+        android:icon="@drawable/ic_menu"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/omniROMFragment"
+        android:title="OmniROM"
+        android:icon="@drawable/ic_compass"
+        app:showAsAction="always" />
+
+</menu>

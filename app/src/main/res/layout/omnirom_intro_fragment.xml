@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="vm"
+            type="com.vitalflow.app.ui.home.omnirom.intro.OmniRomIntroViewModel" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?attr/bgDefault"
+        android:paddingHorizontal="@dimen/_10dp"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivMenu"
+            android:layout_width="@dimen/_30dp"
+            android:layout_height="@dimen/_30dp"
+            android:layout_marginTop="@dimen/_10dp"
+            android:tint="?attr/iconStroke"
+            android:src="@drawable/ic_menu"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivOmniROM"
+            android:layout_width="@dimen/_100dp"
+            android:layout_height="@dimen/_40dp"
+            android:layout_marginTop="@dimen/_10dp"
+            android:src="@drawable/omni_logo"
+            android:tint="?attr/textDefault"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvScanOptions"
+            style="@style/textview_satoshi_semibold_16"
+            android:layout_marginTop="@dimen/_20dp"
+            android:text="@string/scan_options"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/ivOmniROM"
+            tools:ignore="HardcodedText" />
+
+        <LinearLayout
+            android:id="@+id/linearMotion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_20dp"
+            android:layout_marginTop="@dimen/_20dp"
+            android:background="@drawable/bg_solid_custom"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="@dimen/_12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvScanOptions">
+
+            <ImageView
+                android:layout_width="@dimen/_20dp"
+                android:layout_height="@dimen/_20dp"
+                android:src="@drawable/ic_compass_white"
+                app:tint="?attr/introStartScanTextColor" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/textview_inter_bold_14"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_10dp"
+                android:gravity="center"
+                android:text="@string/rang_of_motion" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/linearPostureAnalysis"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_20dp"
+            android:layout_marginTop="@dimen/_15dp"
+            android:background="@drawable/bg_solid_custom"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="@dimen/_12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/linearMotion">
+
+            <ImageView
+                android:layout_width="@dimen/_20dp"
+                android:layout_height="@dimen/_20dp"
+                android:src="@drawable/ic_ruler_intro"
+                app:tint="?attr/introStartScanTextColor" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/textview_inter_bold_14"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_10dp"
+                android:gravity="center"
+                android:text="@string/posture_analysis" />
+        </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvCustomRom"
+            style="@style/textview_satoshi_semibold_16"
+            android:layout_marginTop="@dimen/_25dp"
+            android:text="@string/custom_rom"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/linearPostureAnalysis"
+            tools:ignore="HardcodedText" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv1"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_0dp"
+            android:orientation="vertical"
+            android:layout_marginVertical="@dimen/_10dp"
+            android:layout_marginHorizontal="@dimen/_10dp"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvCustomRom"
+            app:layout_constraintBottom_toBottomOf="parent"
+
+            tools:itemCount="3"
+            tools:listitem="@layout/item_completed_program"
+            />
+        
+        <include
+            android:id="@+id/emptyState"
+            layout="@layout/empty_state"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="data"
+            type="com.vitalflow.app.ui.home.evaluation.evaluationsummary.EvaluationDetailsSummary" />
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="@dimen/_5dp"
+        app:cardBackgroundColor="?attr/bgSplashText"
+        app:cardCornerRadius="@dimen/_10dp"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/_10dp">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvBodyPart"
+                style="@style/textview_inter_bold_16"
+                android:layout_width="@dimen/_0dp"
+                android:gravity="center"
+                android:text="@{data.bodyPartName}"
+                android:textColor="?attr/btnTextDefault"
+                android:textSize="@dimen/_16sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="Left Shoulder" />
+
+            <View
+                android:id="@+id/view1"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="@dimen/_5dp"
+                android:background="#938B8B"
+                app:layout_constraintTop_toBottomOf="@+id/tvBodyPart" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvPainLevel"
+                style="@style/textview_inter_bold_16"
+                android:layout_width="wrap_content"
+                android:layout_marginTop="@dimen/_5dp"
+                android:gravity="center"
+                android:text="@{`Discomfort Level : `+data.painLevel}"
+                android:textColor="?attr/btnTextDefault"
+                android:textSize="@dimen/_12sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/view1"
+                tools:text="Left Shoulder" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvAggravatingFactors"
+                style="@style/textview_inter_bold_16"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_5dp"
+                android:gravity="start"
+                android:text="@{`Aggravating Factors : `+data.aggravtingFactor}"
+                android:textColor="?attr/btnTextDefault"
+                android:textSize="@dimen/_12sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvPainLevel"
+                tools:text="Left Shoulder" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvRelievingFactors"
+                style="@style/textview_inter_bold_16"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_5dp"
+                android:gravity="start"
+                android:text="@{`Relieving Factors : `+data.relievingFactor}"
+                android:textColor="?attr/btnTextDefault"
+                android:textSize="@dimen/_12sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvAggravatingFactors"
+                tools:text="Left Shoulder" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvCausofPain"
+                style="@style/textview_inter_bold_16"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_5dp"
+                android:gravity="start"
+                android:text="@{`Causes : `+data.cause}"
+                android:textColor="?attr/btnTextDefault"
+                android:textSize="@dimen/_12sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvRelievingFactors"
+                tools:text="Left Shoulder" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvDurationOfPain"
+                style="@style/textview_inter_bold_16"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_5dp"
+                android:gravity="start"
+                android:text="@{`Duration : `+data.duration}"
+                android:textColor="?attr/btnTextDefault"
+                android:textSize="@dimen/_12sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvCausofPain"
+                tools:text="Left Shoulder" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvFrqencyOfPain"
+                style="@style/textview_inter_bold_16"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_5dp"
+                android:gravity="start"
+                android:text="@{`Frequency : `+data.frequency}"
+                android:textColor="?attr/btnTextDefault"
+                android:textSize="@dimen/_12sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvDurationOfPain"
+                tools:text="Left Shoulder" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvStatusOfPain"
+                style="@style/textview_inter_bold_16"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_5dp"
+                android:gravity="start"
+                android:text="@{`Status : `+data.status}"
+                android:textColor="?attr/btnTextDefault"
+                android:textSize="@dimen/_12sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvFrqencyOfPain"
+                tools:text="Left Shoulder" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.cardview.widget.CardView>
+</layout>
+

@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="vm"
+            type="com.vitalflow.app.ui.home.omnirom.bodypoints.OmniRomBodyPointsViewModel" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?attr/bgDefault"
+        android:paddingHorizontal="@dimen/_10dp"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivBack"
+            android:layout_width="@dimen/_30dp"
+            android:layout_height="@dimen/_30dp"
+            android:layout_marginTop="@dimen/_10dp"
+            android:tint="?attr/iconStroke"
+            android:src="@drawable/ic_chevron_left_white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivOmniROM"
+            android:layout_width="@dimen/_100dp"
+            android:layout_height="@dimen/_40dp"
+            android:layout_marginTop="@dimen/_10dp"
+            android:src="@drawable/omni_logo"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Body Image Container -->
+        <FrameLayout
+            android:id="@+id/bodyImageContainer"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="@dimen/_20dp"
+            android:fillViewport="true"
+            app:layout_constraintHeight_percent="0.45"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/ivOmniROM">
+
+            <!-- Front Body Image -->
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:orientation="vertical">
+
+                <!-- Front Body Dots Container -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/frontDotsContainer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_gravity="center"
+                    android:paddingHorizontal="@dimen/_10dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.80">
+
+                    <ImageView
+                        android:id="@+id/bgImageFront"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/shape_1"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintDimensionRatio="3:5"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                    <!-- Shoulder dots -->
+                    <ImageView
+                        android:id="@+id/ivRightShoulder"
+                        style="@style/PainDotButton"
+                        android:src="@{vm.bodyPointList.contains(`Right Shoulder`) ? @drawable/pain_dot_selected_background_bordered : @drawable/pain_custom_dot}"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.32"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.19"
+                        tools:src="@drawable/pain_custom_dot" />
+
+                    <ImageView
+                        android:id="@+id/ivLeftShoulder"
+                        style="@style/PainDotButton"
+                        android:src="@{vm.bodyPointList.contains(`Left Shoulder`) ? @drawable/pain_dot_selected_background_bordered : @drawable/pain_custom_dot}"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.68"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.19"
+                        tools:src="@drawable/pain_custom_dot" />
+                    />
+
+                    <ImageView
+                        android:id="@+id/ivNeck"
+                        style="@style/PainDotButton"
+                        android:src="@{vm.bodyPointList.contains(`Neck`) ? @drawable/pain_dot_selected_background_bordered : @drawable/pain_custom_dot}"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.15"
+                        tools:src="@drawable/pain_custom_dot" />
+
+                    <ImageView
+                        android:id="@+id/ivRightElbow"
+                        style="@style/PainDotButton"
+                        android:src="@{vm.bodyPointList.contains(`Right Elbow`) ? @drawable/pain_dot_selected_background_bordered : @drawable/pain_custom_dot}"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.26"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.35"
+                        tools:src="@drawable/pain_custom_dot" />
+
+                    <ImageView
+                        android:id="@+id/ivLeftElbow"
+                        style="@style/PainDotButton"
+                        android:src="@{vm.bodyPointList.contains(`Left Elbow`)  ? @drawable/pain_dot_selected_background_bordered : @drawable/pain_custom_dot}"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.74"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.35"
+                        tools:src="@drawable/pain_custom_dot" />
+
+                    <ImageView
+                        android:id="@+id/ivCenter"
+                        style="@style/PainDotButton"
+                        android:src="@{vm.bodyPointList.contains(`Spine`) ? @drawable/pain_dot_selected_background_bordered : @drawable/pain_custom_dot}"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.38"
+                        tools:src="@drawable/pain_custom_dot" />
+
+                    <ImageView
+                        android:id="@+id/ivRightWritst"
+                        style="@style/PainDotButton"
+                        android:src="@{vm.bodyPointList.contains(`Right Wrist`) ? @drawable/pain_dot_selected_background_bordered : @drawable/pain_custom_dot}"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.18"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.49"
+                        tools:src="@drawable/pain_custom_dot" />
+
+                    <ImageView
+                        android:id="@+id/ivLeftWrist"
+                        style="@style/PainDotButton"
+                        android:src="@{vm.bodyPointList.contains(`Left Wrist`)  ? @drawable/pain_dot_selected_background_bordered : @drawable/pain_custom_dot}"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.82"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.49"
+                        tools:src="@drawable/pain_custom_dot" />
+                    <!-- Abdomen dots -->
+                    <ImageView
+                        android:id="@+id/ivRightHip"
+                        style="@style/PainDotButton"
+                        android:src="@{vm.bodyPointList.contains(`Right Hip`)   || vm.bodyPointList.contains(17)  ? @drawable/pain_dot_selected_background_bordered : @drawable/pain_custom_dot}"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.4"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.45"
+                        tools:src="@drawable/pain_custom_dot" />
+
+                    <ImageView
+                        android:id="@+id/ivLeftHip"
+                        style="@style/PainDotButton"
+                        android:src="@{vm.bodyPointList.contains(`Left Hip`)  || vm.bodyPointList.contains(19)  ? @drawable/pain_dot_selected_background_bordered : @drawable/pain_custom_dot}"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.6"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.45"
+                        tools:src="@drawable/pain_custom_dot" />
+
+                    <!-- Knee dots -->
+                    <ImageView
+                        android:id="@+id/ivRightKnee"
+                        style="@style/PainDotButton"
+                        android:src="@{vm.bodyPointList.contains(`Right Knee`) ? @drawable/pain_dot_selected_background_bordered : @drawable/pain_custom_dot}"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.43"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.72"
+                        tools:src="@drawable/pain_custom_dot" />
+
+                    <ImageView
+                        android:id="@+id/ivLeftKnee"
+                        style="@style/PainDotButton"
+                        android:src="@{vm.bodyPointList.contains(`Left Knee`)   ? @drawable/pain_dot_selected_background_bordered : @drawable/pain_custom_dot}"
+                        app:layout_constraintBottom_toBottomOf="@id/bgImageFront"
+                        app:layout_constraintEnd_toEndOf="@id/bgImageFront"
+                        app:layout_constraintHorizontal_bias="0.57"
+                        app:layout_constraintStart_toStartOf="@id/bgImageFront"
+                        app:layout_constraintTop_toTopOf="@id/bgImageFront"
+                        app:layout_constraintVertical_bias="0.72"
+                        tools:src="@drawable/pain_custom_dot" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </FrameLayout>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvChooseScan"
+            style="@style/textview_satoshi_semibold_16"
+            android:layout_marginTop="@dimen/_15dp"
+            android:text="@string/choose_scan"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/bodyImageContainer" />
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/toggleGroup"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="@color/color_transparent"
+            app:cardCornerRadius="@dimen/_16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_percent="0.30"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvChooseScan"
+            app:singleSelection="true">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?attr/bgStartScanExerciseList">
+
+                <LinearLayout
+                    android:id="@+id/toggleCategory"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top"
+                    android:layout_marginHorizontal="@dimen/_8dp"
+                    android:layout_marginTop="@dimen/_8dp"
+                    android:background="@drawable/bg_solid_13071b"
+                    android:padding="@dimen/_4dp"
+                    android:weightSum="3"
+                    app:layout_constraintLeft_toLeftOf="parent"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnDefault"
+                        android:layout_width="@dimen/_0dp"
+                        android:layout_height="@dimen/_32dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_solid_switch_radius_10dp"
+                        android:text="Default"
+                        android:textColor="?attr/switchButtonText"
+                        android:textSize="@dimen/_14sp" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnRegion"
+                        android:layout_width="@dimen/_0dp"
+                        android:layout_height="@dimen/_32dp"
+                        android:layout_weight="1"
+                        android:background="@android:color/transparent"
+                        android:paddingVertical="@dimen/_5dp"
+                        android:text="Region"
+                        android:textColor="?attr/textDefault"
+                        android:textSize="@dimen/_14sp" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnSpeciality"
+                        android:layout_width="@dimen/_0dp"
+                        android:layout_height="@dimen/_32dp"
+                        android:layout_weight="1"
+                        android:background="@android:color/transparent"
+                        android:paddingVertical="@dimen/_5dp"
+                        android:text="Speciality"
+                        android:textColor="?attr/textDefault"
+                        android:textSize="@dimen/_14sp" />
+
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvBodyData"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_0dp"
+                    android:layout_marginVertical="@dimen/_10dp"
+                    android:orientation="vertical"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/toggleCategory"
+                    tools:itemCount="4"
+                    tools:listitem="@layout/item_body_info_selection" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnNext"
+            style="@style/button_custom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:text="@string/next"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintHorizontal_bias="0.354"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/toggleGroup" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>
+

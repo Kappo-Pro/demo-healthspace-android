@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="btnDefault" format="color" /> // @color/color_9D44D9
+    <attr name="bgDefault" format="color" /> // @color/color_13071B
+    <attr name="textDefault" format="color" /> // @color/white
+    <attr name="btnTextDefault" format="color" /> // @color/white
+    <attr name="iconStroke" format="color" /> // @color/color_9D44D9
+    <attr name="homeButtonTextColor" format="color" />
+    <attr name="bgConcentPolicy" format="color" /> // @color/color_2de9d7fe
+    <attr name="bodyStroke" format="color" /> // @color/white
+    <attr name="switchButtonText" format="color" /> // @color/white
+    <attr name="homeIconStroke" format="color" /> // @color/white
+    <attr name="bgSplashText" format="color" /> // @color/color_421264
+    <attr name="splashTextColor" format="color" /> // @color/white
+    <attr name="introStartScanTextColor" format="color" />
+    <attr name="splashPageItemStroke" format="color" />
+    <attr name="bottomSheetInputBorder" format="color" />
+    <attr name="bottomSheetInputBg" format="color" />
+    <attr name="bottomSheetInputText" format="color" />
+    <attr name="measurementMidBg" format="color" />
+    <attr name="mainMenuBg" format="color" />
+    <attr name="scoreDetailBg" format="color" />
+    <attr name="mainMenuTextColor" format="color" />
+    <attr name="actionPlanItemBg" format="color" />
+    <attr name="actionPlanItemStroke" format="color" />
+    <attr name="bottomNavBg" format="color" />
+    <attr name="bottomNavSelectedBg" format="color" />
+    <attr name="postureResultBg" format="color" />
+    <attr name="legendBg" format="color" />
+    <attr name="btnDisable" format="color" />
+    <attr name="viewPagerDot" format="color" />
+    <attr name="checkBoxBorder" format="color" />
+    <attr name="progressDialog" format="color" />
+    <attr name="noDataText" format="color" />
+    <attr name="uploadPercentageProgressTrack" format="color" />
+    <attr name="uploadPercentageProgressIndicator" format="color" />
+
+    <attr name="logo" format="reference" /> // @drawable/vitalflow_logolight_title
+    <attr name="homeButtons" format="reference" /> // @drawable/bg_gradient_421264
+    <attr name="inputBar" format="reference" /> // @drawable/bg_solid_8561bf
+    <attr name="bgStartScanExerciseList" format="reference" /> // @drawable/bg_gradient_421264
+</resources>
+

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <!-- Declare your variable here -->
+        <variable
+            name="painDetailsItem"
+            type="com.vitalflow.app.ui.home.evaluation.painassessment.PainDetailsItem" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/bgDefault"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="@dimen/_20dp"
+            android:layout_height="@dimen/_30dp"
+            android:src="@drawable/ic_close"
+            android:tint="?attr/iconStroke"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="@dimen/_10dp"
+            android:id="@+id/ivClose"
+            />
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textColor="?attr/textDefault"
+            android:textSize="20sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvDiscomfort"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="?attr/textDefault"
+            android:textSize="16sp"
+            android:layout_marginHorizontal="@dimen/_25dp"
+            android:text="Discomfort level"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvTitle" />
+
+        <SeekBar
+            android:id="@+id/painSeekBar"
+            android:layout_width="@dimen/_0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10dp"
+            android:max="10"
+            android:progress="5"
+            android:progressDrawable="@drawable/seekbar_custom"
+           app:layout_constraintEnd_toStartOf="@+id/tvEndDi"
+            app:layout_constraintStart_toEndOf="@+id/tvStartDi"
+            app:layout_constraintTop_toBottomOf="@id/tvDiscomfort"
+            />
+
+        <TextView
+            android:id="@+id/tvStartDi"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="?attr/textDefault"
+            android:textSize="16sp"
+            android:text="0"
+            android:layout_marginStart="@dimen/_15dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvDiscomfort" />
+
+        <TextView
+            android:id="@+id/tvEndDi"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="?attr/textDefault"
+            android:textSize="16sp"
+            android:text="10"
+           android:layout_marginEnd="@dimen/_15dp"
+           app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvDiscomfort" />
+
+        <TextView
+            android:id="@+id/tvDiscStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="?attr/textDefault"
+            android:textSize="16sp"
+            android:text="5"
+            android:visibility="gone"
+            android:layout_marginStart="@dimen/_15dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/painSeekBar" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:layout_marginTop="@dimen/_30dp"
+            app:layout_constraintTop_toBottomOf="@id/tvDiscStatus" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            style="@style/intro_pager_button"
+            android:id="@+id/btnSave"
+            android:layout_marginTop="@dimen/_20dp"
+            android:paddingTop="@dimen/_20dp"
+            android:layout_marginBottom="20dp"
+            android:text="@string/save"
+            app:layout_constraintTop_toBottomOf="@+id/recyclerView"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+
+

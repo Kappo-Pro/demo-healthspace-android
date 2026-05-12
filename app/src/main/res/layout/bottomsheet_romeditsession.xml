@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.text.TextUtils" />
+
+        <import type="android.view.View" />
+
+        <variable
+            name="sectionName"
+            type="String" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bottom_sheet_background_custom"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/ivHorizontlLIne"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/center_horizontal_line"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvTitle"
+                    style="@style/textview_inter_bold_16"
+                    android:layout_marginHorizontal="@dimen/_10dp"
+                    android:layout_marginTop="@dimen/_5dp"
+                    android:paddingHorizontal="@dimen/_10dp"
+                    android:text="@string/select_the_rom_exercises_you_want_to_rescan"
+                    android:textAlignment="center"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/ivHorizontlLIne" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvDesc"
+                    style="@style/textview_inter_regular_14sp"
+                    android:layout_marginHorizontal="@dimen/_10dp"
+                    android:layout_marginTop="@dimen/_15dp"
+                    android:paddingHorizontal="@dimen/_10dp"
+                    android:text="@string/use_the_checkboxes_to_choose_specific_joints_from_this_section_that_need_to_be_reassessed"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvTitle" />
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/etSectionName"
+                    style="@style/edittext_solid_14sp"
+                    android:layout_marginHorizontal="@dimen/_10dp"
+                    android:layout_marginTop="@dimen/_30dp"
+                    android:drawablePadding="@dimen/_10dp"
+                    android:hint="@string/add_section_name"
+                    android:inputType="textWebEmailAddress"
+                    android:paddingEnd="@dimen/_66dp"
+                    android:text="@={sectionName}"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvDesc" />
+
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/ivDone"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/_20dp"
+                    android:text="@string/save"
+                    android:textColor="@color/color_2DF728"
+                    android:textSize="14sp"
+                    android:textStyle="normal"
+                    android:visibility='@{TextUtils.isEmpty(sectionName) ? View.GONE : View.VISIBLE}'
+                    app:layout_constraintBottom_toBottomOf="@+id/etSectionName"
+                    app:layout_constraintEnd_toEndOf="@+id/etSectionName"
+                    app:layout_constraintTop_toTopOf="@+id/etSectionName" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvExericseLIst"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_10dp"
+                    android:layout_marginBottom="24dp"
+                    android:nestedScrollingEnabled="false"
+                    android:paddingHorizontal="@dimen/_10dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etSectionName"
+                    tools:listitem="@layout/item_edit_session" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_1dp"
+                    android:layout_marginTop="@dimen/_80dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/rvExericseLIst" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnScanSelect"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_60dp"
+            android:backgroundTint="@color/color_56D4E5"
+            android:text="@string/scan_selecteds"
+            android:textColor="@color/white"
+            app:cornerRadius="@dimen/_0dp"
+            app:icon="@drawable/video_recorder_icon"
+            app:iconGravity="textStart"
+            app:iconTint="?attr/iconStroke"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

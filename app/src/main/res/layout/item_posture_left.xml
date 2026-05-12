@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/poseView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="24dp"
+        tools:background="@color/color_13071B"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <TextView
+            android:id="@+id/pose"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="LEFT"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_18dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <FrameLayout
+            android:id="@+id/scrollContainer"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="@dimen/_16dp"
+            android:fillViewport="true"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/pose">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:orientation="vertical">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/frontDotsContainer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_gravity="center"
+                    android:paddingHorizontal="10dp"
+                    app:layout_constraintHeight_percent="0.95"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ImageView
+                        android:id="@+id/imageLeft"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:src="@drawable/posture_left"
+                        android:scaleType="fitCenter"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintDimensionRatio="2:5"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivLeftEar"
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:background="@drawable/posture_dot_background_48ff64"
+                        app:layout_constraintBottom_toBottomOf="@id/imageLeft"
+                        app:layout_constraintEnd_toEndOf="@id/imageLeft"
+                        app:layout_constraintHorizontal_bias="0.51"
+                        app:layout_constraintStart_toStartOf="@id/imageLeft"
+                        app:layout_constraintTop_toTopOf="@id/imageLeft"
+                        app:layout_constraintVertical_bias="0.12" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvLeftEar"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/color_48FF64"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toBottomOf="@id/imageLeft"
+                        app:layout_constraintEnd_toEndOf="@id/imageLeft"
+                        app:layout_constraintHorizontal_bias="1"
+                        app:layout_constraintStart_toStartOf="@id/imageLeft"
+                        app:layout_constraintTop_toTopOf="@id/imageLeft"
+                        app:layout_constraintVertical_bias="0.109"
+                        tools:text="0" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivLeftShoulder"
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:background="@drawable/posture_dot_background_48ff64"
+                        app:layout_constraintBottom_toBottomOf="@id/imageLeft"
+                        app:layout_constraintEnd_toEndOf="@id/imageLeft"
+                        app:layout_constraintHorizontal_bias="0.58"
+                        app:layout_constraintStart_toStartOf="@id/imageLeft"
+                        app:layout_constraintTop_toTopOf="@id/imageLeft"
+                        app:layout_constraintVertical_bias="0.23" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvLeftShoulder"
+                        android:layout_width="12dp"
+                        android:layout_height="22dp"
+                        android:textColor="@color/color_48FF64"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toBottomOf="@id/imageLeft"
+                        app:layout_constraintEnd_toEndOf="@id/imageLeft"
+                        app:layout_constraintHorizontal_bias="1"
+                        app:layout_constraintStart_toStartOf="@id/imageLeft"
+                        app:layout_constraintTop_toTopOf="@id/imageLeft"
+                        app:layout_constraintVertical_bias="0.225"
+                        tools:text="0" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivLeftElbow"
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:background="@drawable/posture_dot_background_48ff64"
+                        app:layout_constraintBottom_toBottomOf="@id/imageLeft"
+                        app:layout_constraintEnd_toEndOf="@id/imageLeft"
+                        app:layout_constraintHorizontal_bias="0.59"
+                        app:layout_constraintStart_toStartOf="@id/imageLeft"
+                        app:layout_constraintTop_toTopOf="@id/imageLeft"
+                        app:layout_constraintVertical_bias="0.37" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvLeftElbow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/color_48FF64"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toBottomOf="@id/imageLeft"
+                        app:layout_constraintEnd_toEndOf="@id/imageLeft"
+                        app:layout_constraintHorizontal_bias="1"
+                        app:layout_constraintStart_toStartOf="@id/imageLeft"
+                        app:layout_constraintTop_toTopOf="@id/imageLeft"
+                        app:layout_constraintVertical_bias="0.367"
+                        tools:text="0" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivLeftHip"
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:background="@drawable/posture_dot_background_48ff64"
+                        app:layout_constraintBottom_toBottomOf="@id/imageLeft"
+                        app:layout_constraintEnd_toEndOf="@id/imageLeft"
+                        app:layout_constraintHorizontal_bias="0.57"
+                        app:layout_constraintStart_toStartOf="@id/imageLeft"
+                        app:layout_constraintTop_toTopOf="@id/imageLeft"
+                        app:layout_constraintVertical_bias="0.49" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvLeftHip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/color_48FF64"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toBottomOf="@id/imageLeft"
+                        app:layout_constraintEnd_toEndOf="@id/imageLeft"
+                        app:layout_constraintHorizontal_bias="1"
+                        app:layout_constraintStart_toStartOf="@id/imageLeft"
+                        app:layout_constraintTop_toTopOf="@id/imageLeft"
+                        app:layout_constraintVertical_bias="0.49"
+                        tools:text="0" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivLeftKnee"
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:background="@drawable/posture_dot_background_48ff64"
+                        app:layout_constraintBottom_toBottomOf="@id/imageLeft"
+                        app:layout_constraintEnd_toEndOf="@id/imageLeft"
+                        app:layout_constraintHorizontal_bias="0.55"
+                        app:layout_constraintStart_toStartOf="@id/imageLeft"
+                        app:layout_constraintTop_toTopOf="@id/imageLeft"
+                        app:layout_constraintVertical_bias="0.69" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvLeftKnee"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/color_48FF64"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toBottomOf="@id/imageLeft"
+                        app:layout_constraintEnd_toEndOf="@id/imageLeft"
+                        app:layout_constraintHorizontal_bias="1"
+                        app:layout_constraintStart_toStartOf="@id/imageLeft"
+                        app:layout_constraintTop_toTopOf="@id/imageLeft"
+                        app:layout_constraintVertical_bias="0.695"
+                        tools:text="0" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivLeftAnkle"
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:background="@drawable/posture_dot_background_48ff64"
+                        app:layout_constraintBottom_toBottomOf="@id/imageLeft"
+                        app:layout_constraintEnd_toEndOf="@id/imageLeft"
+                        app:layout_constraintHorizontal_bias="0.58"
+                        app:layout_constraintStart_toStartOf="@id/imageLeft"
+                        app:layout_constraintTop_toTopOf="@id/imageLeft"
+                        app:layout_constraintVertical_bias="0.88" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvLeftAnkle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/color_48FF64"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toBottomOf="@id/imageLeft"
+                        app:layout_constraintEnd_toEndOf="@id/imageLeft"
+                        app:layout_constraintHorizontal_bias="1"
+                        app:layout_constraintStart_toStartOf="@id/imageLeft"
+                        app:layout_constraintTop_toTopOf="@id/imageLeft"
+                        app:layout_constraintVertical_bias="0.885"
+                        tools:text="0" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <TextView
+                    android:id="@+id/screenshotPop"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_solid_custom"
+                    android:gravity="center"
+                    android:paddingHorizontal="25dp"
+                    android:paddingVertical="8dp"
+                    android:text="Screenshot"
+                    android:textAlignment="center"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_18dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintHeight_percent="0.1"
+                    app:layout_constraintLeft_toLeftOf="parent"
+                    app:layout_constraintRight_toRightOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <ProgressBar
+                android:id="@+id/postureProgressBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal|center_vertical"
+                android:layout_marginBottom="16dp"
+                android:indeterminateTint="@color/color_6941C6"
+                android:visibility="gone"/>
+        </FrameLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+

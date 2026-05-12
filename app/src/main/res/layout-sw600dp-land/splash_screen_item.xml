@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="imageRes"
+            type="Integer" />
+
+        <variable
+            name="textRes"
+            type="Integer" />
+
+        <variable
+            name="logoRes"
+            type="Integer" />
+
+        <variable
+            name="headlineRes"
+            type="Integer" />
+
+        <variable
+            name="isLogoVisible"
+            type="Boolean" />
+
+        <variable
+            name="isHeadlineVisible"
+            type="Boolean" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardView"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:cardCornerRadius="20dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_percent="0.9"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.50">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_image"
+                android:orientation="vertical">
+
+                <!-- Image Container - More compact for landscape -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1.2">
+
+                    <ImageView
+                        android:id="@+id/image"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="Feature image"
+                        android:scaleType="centerCrop"
+                        app:imageResource="@{imageRes}" />
+                </FrameLayout>
+
+                <!-- Logo & Text Section - More compact for landscape -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="0.8"
+                    android:background="@color/color_9f62e7"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="@dimen/_12dp"
+                    android:paddingVertical="@dimen/_8dp">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivLogo"
+                        android:layout_width="@dimen/_120dp"
+                        android:layout_height="@dimen/_60dp"
+                        android:layout_gravity="center"
+                        android:layout_marginBottom="@dimen/_2dp"
+                        android:contentDescription="Logo"
+                        android:visibility="@{isLogoVisible ? View.VISIBLE : View.GONE}"
+                        app:imageResource="@{logoRes}" />
+
+                    <TextView
+                        android:id="@+id/ivHeadline"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/_4dp"
+                        android:text="@{headlineRes}"
+                        android:textAlignment="center"
+                        android:textColor="@android:color/white"
+                        android:textSize="@dimen/_14dp"
+                        android:textStyle="bold"
+                        android:visibility="@{isHeadlineVisible ? View.VISIBLE : View.VISIBLE}" />
+
+                    <TextView
+                        android:id="@+id/text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineSpacingExtra="2sp"
+                        android:text="@{textRes}"
+                        android:textAlignment="center"
+                        android:textColor="@android:color/white"
+                        android:textSize="@dimen/_12dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

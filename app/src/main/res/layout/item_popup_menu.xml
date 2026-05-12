@@ -1,0 +1,29 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="menuItem"
+            type="com.vitalflow.app.ui.home.evaluation.painassessment.MenuItem" />
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="?attr/introStartScanTextColor"
+        app:cardCornerRadius="@dimen/_10dp"
+        tools:theme="@style/Theme.VitalFlow.Default">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@{menuItem.title}"
+            android:gravity="center"
+            android:padding="16dp"
+            android:textSize="@{menuItem.isHeader ? @dimen/_14sp : @dimen/_20sp}"
+            android:background="@{menuItem.title.equals(`Cancel`) ? @color/white_faded : @color/color_transparent}"
+            android:textColor="?attr/btnDefault"
+            />
+    </androidx.cardview.widget.CardView>
+</layout>
+

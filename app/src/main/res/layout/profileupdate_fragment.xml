@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="vm"
+            type="com.vitalflow.app.ui.home.profile.ProfileUpdateViewModel" />
+
+        <import type="android.view.View"/>
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?attr/bgDefault"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="@dimen/_10dp">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvEditProfile"
+                    style="@style/textview_inter_regular_12sp"
+                    android:layout_marginTop="@dimen/_20dp"
+                    android:layout_marginBottom="@dimen/_40dp"
+                    android:fontFamily="@font/inter_bold"
+                    android:text="@string/edit_profile"
+                    android:textSize="@dimen/_18sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="HardcodedText" />
+
+                <FrameLayout
+                    android:id="@+id/ivProfileLayout"
+                    android:layout_width="@dimen/_100dp"
+                    android:layout_height="@dimen/_100dp"
+                    app:layout_constraintTop_toBottomOf="@+id/tvEditProfile"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/ivProfile"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:src="@drawable/bg_circle" />
+
+                    <TextView
+                        android:id="@+id/tvProfileInitial"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:textSize="55sp"
+                        android:textColor="@android:color/white"/>
+                </FrameLayout>
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/ivClose"
+                    android:layout_width="@dimen/_20dp"
+                    android:tint="?attr/iconStroke"
+                    android:layout_height="@dimen/_20dp"
+                    android:layout_marginEnd="@dimen/_10dp"
+                    android:src="@drawable/ic_close"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/tvEditProfile" />
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/etFname"
+                    style="@style/edittext_solid_14sp"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="@dimen/_10dp"
+                    android:drawableLeft="@drawable/ic_profile"
+                    android:drawablePadding="@dimen/_10dp"
+                    android:drawableTint="?attr/iconStroke"
+                    android:hint="@string/first_name"
+                    android:inputType="textCapWords"
+                    android:text="@={vm.userResponse.data.firstName}"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/ivProfileLayout" />
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/etLName"
+                    style="@style/edittext_solid_14sp"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="@dimen/_15dp"
+                    android:drawableTint="?attr/iconStroke"
+                    android:drawableLeft="@drawable/ic_profile"
+                    android:drawablePadding="@dimen/_10dp"
+                    android:hint="@string/last_name"
+                    android:inputType="textCapWords"
+                    android:text="@={vm.userResponse.data.lastName}"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etFname" />
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/etEmail"
+                    style="@style/edittext_solid_14sp"
+                    android:layout_marginTop="@dimen/_15dp"
+                    android:drawableLeft="@drawable/ic_email"
+                    android:drawableTint="?attr/iconStroke"
+                    android:drawablePadding="@dimen/_10dp"
+                    android:hint="@string/email"
+                    android:inputType="textWebEmailAddress"
+                    android:text="@={vm.userResponse.data.email}"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etLName" />
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/etMobile"
+                    style="@style/edittext_solid_14sp"
+                    android:layout_marginTop="@dimen/_15dp"
+                    android:drawableTint="?attr/iconStroke"
+                    android:drawableLeft="@drawable/call"
+                    android:drawablePadding="@dimen/_10dp"
+                    android:hint="@string/mobile"
+                    android:maxLength="14"
+                    android:inputType="number"
+                    android:digits="0123456789"
+                    android:text="@={vm.userResponse.data.mobile}"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etEmail" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvDob"
+                    style="@style/edittext_solid_14sp"
+                    android:layout_width="match_parent"
+                    android:drawableTint="?attr/iconStroke"
+                    android:layout_marginTop="@dimen/_15dp"
+                    android:drawableLeft="@drawable/ic_calendar"
+                    android:drawableRight="@drawable/ic_chevron_down"
+                    android:drawablePadding="@dimen/_10dp"
+                    android:text="@{vm.dob != null ? vm.dob : (vm.userResponse.data.birthDate != null ? vm.userResponse.data.birthDate : @string/birth_date)}"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etMobile"
+                    tools:text="@string/dob" />
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/clWeight"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvDob">
+
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/etWeight"
+                        style="@style/edittext_solid_14sp"
+                        android:layout_width="@dimen/_0dp"
+                        android:layout_marginEnd="@dimen/_10dp"
+                        android:drawableTint="?attr/iconStroke"
+                        android:drawableLeft="@drawable/ic_weight"
+                        android:drawablePadding="@dimen/_10dp"
+                        android:hint="@string/weight"
+                        android:inputType="number"
+                        android:digits="0123456789."
+                        android:text='@={vm.weight}'
+                        app:layout_constraintEnd_toStartOf="@+id/tvWeightDropdown"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvWeightDropdown"
+                        style="@style/edittext_solid_14sp"
+                        android:drawableTint="?attr/iconStroke"
+                        android:layout_width="wrap_content"
+                        android:drawableRight="@drawable/ic_chevron_down"
+                        android:drawablePadding="@dimen/_10dp"
+                        tools:text="@string/lb"
+                        android:text='@{vm.measurementSystem.equals("imperial") ? @string/lb : @string/kg}'
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/clHeightCm"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15dp"
+                    android:visibility='@{vm.measurementSystem.equals("imperial") ? View.GONE : View.VISIBLE}'
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/clWeight">
+
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/etHeightCm"
+                        style="@style/edittext_solid_14sp"
+                        android:layout_width="@dimen/_0dp"
+                        android:layout_marginEnd="@dimen/_10dp"
+                        android:drawableLeft="@drawable/ic_height"
+                        android:drawablePadding="@dimen/_10dp"
+                        android:drawableTint="?attr/iconStroke"
+                        android:hint="@string/height"
+                        android:inputType="number"
+                        android:text='@={vm.currentMetricHeight}'
+                        app:layout_constraintEnd_toStartOf="@+id/tvHeightDropdown"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvHeightDropdown"
+                        style="@style/edittext_solid_14sp"
+                        android:layout_width="wrap_content"
+                        android:drawableTint="?attr/iconStroke"
+                        android:drawableRight="@drawable/ic_chevron_down"
+                        android:drawablePadding="@dimen/_10dp"
+                        tools:text="@string/cm"
+                        android:text='@{vm.measurementSystem.equals("imperial") ? @string/in : @string/cm}'
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="HardcodedText" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/clHeightInches"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15dp"
+                    android:visibility='@{vm.measurementSystem.equals("imperial") ? View.VISIBLE : View.GONE}'
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/clHeightCm">
+
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/etHeightFeet"
+                        style="@style/edittext_solid_14sp"
+                        android:layout_width="@dimen/_0dp"
+                        android:drawableTint="?attr/iconStroke"
+                        android:layout_marginEnd="@dimen/_10dp"
+                        android:drawableLeft="@drawable/ic_height"
+                        android:drawablePadding="@dimen/_10dp"
+                        android:hint="@string/height"
+                        android:inputType="number"
+                        android:text='@={vm.currentImperialHeightFeet}'
+                        app:layout_constraintEnd_toStartOf="@+id/tvFt"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvFt"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_10dp"
+                        android:drawablePadding="@dimen/_10dp"
+                        android:text="Ft"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/viewHeightInches"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="HardcodedText" />
+
+                    <View
+                        android:id="@+id/viewHeightInches"
+                        android:layout_width="1dp"
+                        android:layout_height="@dimen/_0dp"
+                        android:background="@color/white"
+                        app:layout_constraintBottom_toBottomOf="@+id/etHeightFeet"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="@+id/etHeightFeet" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/clHeightInchesDropdown"
+                        android:layout_width="@dimen/_0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_10dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/viewHeightInches"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/etHeightInches"
+                            style="@style/edittext_solid_14sp"
+                            android:layout_width="@dimen/_0dp"
+                            android:layout_marginStart="@dimen/_10dp"
+                            android:layout_marginEnd="@dimen/_10dp"
+                            android:drawablePadding="@dimen/_10dp"
+                            android:hint="Inches"
+                            android:inputType="number"
+                            android:text='@={vm.currentImperialHeightInches}'
+                            app:layout_constraintEnd_toStartOf="@+id/tvHeightInchesDropdown"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/tvHeightInchesDropdown"
+                            style="@style/edittext_solid_14sp"
+                            android:layout_width="wrap_content"
+                            android:drawableRight="@drawable/ic_chevron_down"
+                            android:drawablePadding="@dimen/_10dp"
+                            android:drawableTint="?attr/iconStroke"
+                            tools:text="@string/in"
+                            android:text='@{vm.measurementSystem.equals("imperial") ? @string/in : @string/cm}'
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            tools:ignore="HardcodedText" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvGender"
+                    style="@style/edittext_solid_14sp"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="@dimen/_15dp"
+                    android:drawableLeft="@drawable/ic_gender"
+                    android:drawableTint="?attr/iconStroke"
+                    android:drawableRight="@drawable/ic_chevron_down"
+                    android:drawablePadding="@dimen/_10dp"
+                    android:text="@{vm.userResponse.data.gender != null ? vm.userResponse.data.gender : @string/gender}"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/clHeightInches" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/clConditions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15dp"
+                    android:background="@drawable/bg_solid_concent_policy"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvGender">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivAgree"
+                        android:layout_width="@dimen/_24dp"
+                        android:layout_height="@dimen/_24dp"
+                        android:layout_marginStart="@dimen/_5dp"
+                        android:src="@{vm.isTermsAgrees ? @drawable/ic_checkbox_selected : @drawable/ic_checkboxmultiselection}"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:src="@drawable/ic_checkbox_selected"
+                        tools:visibility="visible" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvConditions"
+                        style="@style/edittext_inter_regular_solid"
+                        android:layout_width="0dp"
+                        android:text="@string/terms_conditions"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0.0"
+                        app:layout_constraintStart_toEndOf="@+id/ivAgree"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvResetPassword"
+                    style="@style/textview_inter_regular_12sp"
+                    android:layout_marginTop="@dimen/_20dp"
+                    android:layout_marginBottom="@dimen/_40dp"
+                    android:fontFamily="@font/inter_bold"
+                    android:text="@string/reset_password"
+                    android:textSize="@dimen/_18sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/clConditions"
+                    tools:ignore="HardcodedText" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnDone"
+                    style="@style/intro_pager_button"
+                    android:layout_width="0dp"
+                    android:layout_marginTop="@dimen/_20dp"
+                    android:layout_marginBottom="@dimen/_50dp"
+                    android:text="@string/done"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvResetPassword"
+                    app:layout_constraintWidth_percent="0.5" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+

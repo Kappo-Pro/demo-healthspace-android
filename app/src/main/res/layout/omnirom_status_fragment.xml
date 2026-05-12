@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="vm"
+            type="com.vitalflow.app.ui.home.omnirom.status.OmniRomStatusViewModel" />
+
+        <import type="android.view.View" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_omnirom_status_green"
+        tools:theme="@style/Theme.VitalFlow.Default"
+        android:paddingHorizontal="@dimen/_10dp">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvDesc"
+            style="@style/textview_inter_regular_12sp"
+            android:layout_width="@dimen/_0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/or_you_may_have_a_mobility_limitation"
+            android:visibility="@{vm.patientResultBeam.results.create.get(0).outOfRange ? View.GONE : View.GONE}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="HardcodedText"
+            tools:visibility="gone" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvAngle"
+            style="@style/textview_inter_bold_16"
+            android:layout_width="@dimen/_0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_20dp"
+            android:gravity="center"
+            android:text="@string/angle_is_calculated"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_24sp"
+            app:layout_constraintBottom_toTopOf="@+id/ivScreenshot"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:ignore="HardcodedText" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvExerciseName"
+            style="@style/textview_inter_regular_12sp"
+            android:layout_width="@dimen/_0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_10dp"
+            android:gravity="center"
+            android:text="@{vm.patientResultBeam.title}"
+            android:textAllCaps="true"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_14sp"
+            app:layout_constraintBottom_toTopOf="@+id/tvAngle"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:ignore="HardcodedText"
+            tools:text="Right shoulder flexion" />
+
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnTryAgain"
+            style="@style/button_ffffff"
+            android:layout_width="@dimen/_150dp"
+            android:layout_marginBottom="@dimen/_40dp"
+            android:text="@string/try_again"
+            android:textAllCaps="true"
+            android:visibility="@{vm.isManualFlow ? View.VISIBLE : View.GONE}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:ignore="HardcodedText"
+            tools:visibility="gone" />
+
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnSubmit"
+            style="@style/intro_pager_button"
+            android:layout_width="@dimen/_200dp"
+            android:layout_marginBottom="@dimen/_10dp"
+            android:text="@string/submit_to_continue"
+            android:textAllCaps="true"
+            android:visibility="@{vm.isManualFlow ? View.VISIBLE : View.GONE}"
+            app:layout_constraintBottom_toTopOf="@+id/btnTryAgain"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:ignore="HardcodedText"
+            tools:visibility="gone" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvTimer"
+            style="@style/textview_inter_bold_16"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@{String.valueOf(vm.timerSeconds)}"
+            android:textSize="@dimen/_24sp"
+            android:textColor="@color/white"
+            android:visibility="@{(vm.isManualFlow == true)  ? View.GONE : View.VISIBLE}"
+            app:layout_constraintBottom_toBottomOf="@+id/progressBar"
+            app:layout_constraintEnd_toEndOf="@+id/progressBar"
+            app:layout_constraintStart_toStartOf="@+id/progressBar"
+            app:layout_constraintTop_toTopOf="@+id/progressBar"
+            tools:ignore="HardcodedText"
+            tools:text="5" />
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_20dp"
+            android:layout_marginBottom="@dimen/_40dp"
+            android:indeterminate="false"
+            android:max="100"
+            android:visibility="@{(vm.isManualFlow == true)  ? View.GONE : View.VISIBLE}"
+            app:indicatorColor="@color/white"
+            app:indicatorInset="0dp"
+            app:indicatorSize="@dimen/_dp45"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvStartingExercise"
+            app:progress="@{vm.progressValue}"
+            app:trackColor="@{vm.progressValue > 0? @color/color_808080 : @color/color_2DF728}" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvStartingExercise"
+            style="@style/textview_inter_regular_12sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_20dp"
+            android:gravity="center"
+            android:text="starting \nexercies in"
+            android:textAllCaps="true"
+            android:textColor="@color/white"
+            android:visibility="@{(vm.isManualFlow == true) ? View.GONE : View.VISIBLE}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/uploadProgressContainer"
+            tools:ignore="HardcodedText" />
+        <!-- Upload Progress Overlay -->
+        <LinearLayout
+            android:id="@+id/uploadProgressContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_16dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ivScreenshot"
+            tools:visibility="visible">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvUploadStatus"
+                style="@style/textview_inter_regular_12sp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_6dp"
+                android:paddingBottom="12dp"
+                android:textAllCaps="true"
+                android:textColor="@color/white"
+                tools:text="Uploading…" />
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/progressUpload"
+                android:layout_width="320dp"
+                android:layout_height="wrap_content"
+                android:indeterminate="true"
+                app:indicatorColor="@android:color/white"
+                app:trackColor="#33FFFFFF"
+                app:trackThickness="6dp" />
+
+
+        </LinearLayout>
+
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ivScreenshot"
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            android:layout_marginHorizontal="@dimen/_50dp"
+            android:background="@android:color/black"
+            android:scaleType="fitCenter"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:shapeAppearance="@style/ImageShapeAppearanceStyle"
+            tools:src="@drawable/placeholder_image" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+

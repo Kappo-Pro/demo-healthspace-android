@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?attr/bgDefault"
+        android:paddingHorizontal="@dimen/_10dp"
+        android:paddingVertical="@dimen/_10dp"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="@dimen/_40dp"
+            android:layout_height="@dimen/_40dp"
+            android:tint="?attr/iconStroke"
+            android:src="@drawable/ic_chevron_left_white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:id="@+id/ivLeftArrow"
+            />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/textview_inter_bold_16"
+            android:layout_width="@dimen/_0dp"
+            android:gravity="center"
+            android:layout_marginHorizontal="@dimen/_5dp"
+            app:layout_constraintTop_toTopOf="@+id/ivLeftArrow"
+            app:layout_constraintStart_toEndOf="@+id/ivLeftArrow"
+           app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="@+id/ivLeftArrow"
+            tools:text="Associated Symptoms"
+            android:textSize="@dimen/_16sp"
+            android:text="@string/associated_sympotms"
+          android:id="@+id/tvTitle"
+            />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/textview_inter_bold_16"
+            android:layout_width="@dimen/_0dp"
+            android:gravity="center"
+            android:layout_marginTop="@dimen/_20dp"
+            android:id="@+id/tvDesc"
+            android:layout_marginHorizontal="@dimen/_5dp"
+            app:layout_constraintTop_toBottomOf="@+id/ivLeftArrow"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:text="Associated Sympotms"
+            android:textSize="@dimen/_16sp"
+            android:text="@string/associated_sympotms"
+            />
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/cardRv"
+            app:cardCornerRadius="@dimen/_10dp"
+            android:layout_marginTop="@dimen/_20dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvDesc"
+            app:cardBackgroundColor="?attr/bgDefault">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:listitem="@layout/item_healthsigns_medical"
+                    tools:itemCount="3"
+                    android:id="@+id/rv1"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    android:orientation="vertical"
+                    />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.appcompat.widget.AppCompatButton
+            style="@style/intro_pager_button"
+            android:id="@+id/btnSubmit"
+            android:layout_marginBottom="5dp"
+            android:text="@string/save"
+            android:paddingTop="@dimen/_20dp"
+            android:layout_marginTop="@dimen/_20dp"
+            app:layout_constraintTop_toBottomOf="@+id/cardRv"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

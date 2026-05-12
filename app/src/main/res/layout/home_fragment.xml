@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="vm"
+            type="com.vitalflow.app.ui.home.HomeViewModel" />
+
+        <import type="android.view.View" />
+    </data>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?attr/bgDefault"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingHorizontal="@dimen/_10dp">
+
+            <FrameLayout
+                android:id="@+id/flProfile"
+                android:layout_width="@dimen/_100dp"
+                android:layout_height="@dimen/_100dp"
+                android:layout_marginTop="@dimen/_30dp"
+                android:background="@drawable/bg_circle"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvInitial"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="@{vm.userResponse.data.fullName.substring(0,1).toUpperCase()}"
+                    android:textColor="@android:color/white"
+                    android:textSize="@dimen/_50dp"
+                    android:textStyle="bold" />
+
+            </FrameLayout>
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivEditProfile"
+                android:layout_width="@dimen/_30dp"
+                android:layout_height="@dimen/_30dp"
+                android:layout_marginEnd="@dimen/_5dp"
+                android:layout_marginBottom="@dimen/_5dp"
+                android:background="@drawable/bg_icon_border"
+                android:padding="@dimen/_6dp"
+                android:src="@drawable/ic_edit"
+                app:layout_constraintBottom_toBottomOf="@+id/flProfile"
+                app:layout_constraintEnd_toEndOf="@+id/flProfile"
+                app:tint="@android:color/white" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvNam"
+                style="@style/textview_inter_regular_14sp"
+                android:layout_marginTop="@dimen/_10dp"
+                android:text="@{vm.userFullName}"
+                android:textSize="@dimen/_18sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/flProfile"
+                tools:text="Tony" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnSwitchUser"
+                android:layout_width="@dimen/_200dp"
+                android:layout_height="@dimen/_40dp"
+                android:layout_marginTop="@dimen/_10dp"
+                android:background="@drawable/bg_solid_switch_user"
+                android:gravity="start|center"
+                android:text="@string/switch_user"
+                android:textAlignment="center"
+                android:textColor="?attr/bgDefault"
+                android:visibility='@{vm.isAdminUser  ? View.VISIBLE : View.GONE}'
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvNam" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivMenu"
+                android:layout_width="@dimen/_30dp"
+                android:layout_height="@dimen/_30dp"
+                android:layout_marginTop="@dimen/_10dp"
+                android:src="@drawable/ic_menu"
+                android:tint="?attr/iconStroke"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivLogout"
+                android:layout_width="@dimen/_30dp"
+                android:layout_height="@dimen/_30dp"
+                android:layout_marginTop="@dimen/_10dp"
+                android:src="@drawable/logout_svgrepo_com"
+                android:tint="?attr/iconStroke"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvAcntSettings"
+                style="@style/textview_inter_regular_14sp"
+                android:layout_marginTop="@dimen/_40dp"
+                android:layout_marginBottom="@dimen/_40dp"
+                android:text="@string/account_settings"
+                android:textSize="@dimen/_18sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btnSwitchUser" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnActivity"
+                style="@style/button_421264_large"
+                android:layout_marginTop="@dimen/_15dp"
+                android:drawableStart="@drawable/ic_heart"
+                android:drawableEnd="@drawable/ic_chevron_right"
+                android:gravity="start|center"
+                android:text="@string/activity"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvAcntSettings" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnVirtualEvaluation"
+                style="@style/home_button_large"
+                android:layout_marginTop="@dimen/_15dp"
+                android:drawableStart="@drawable/ic_file_check_02"
+                android:drawableEnd="@drawable/ic_chevron_right"
+                android:drawablePadding="@dimen/_10dp"
+                android:drawableTint="?attr/homeIconStroke"
+                android:gravity="start|center"
+                android:text="@string/virtual_evaluation"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btnActivity" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnOmniRom"
+                style="@style/home_button_large"
+                android:layout_marginTop="@dimen/_15dp"
+                android:drawableStart="@drawable/ic_play_square"
+                android:drawableEnd="@drawable/ic_chevron_right"
+                android:drawablePadding="@dimen/_10dp"
+                android:drawableTint="?attr/homeIconStroke"
+                android:gravity="start|center"
+                android:text="@string/omnirom"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btnVirtualEvaluation" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnPostureAnalysis"
+                style="@style/home_button_large"
+                android:layout_marginTop="@dimen/_15dp"
+                android:drawableStart="@drawable/ic_ruler"
+                android:drawableEnd="@drawable/ic_chevron_right"
+                android:drawablePadding="@dimen/_10dp"
+                android:drawableTint="?attr/homeIconStroke"
+                android:gravity="start|center"
+                android:text="@string/posture_analysis"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btnOmniRom" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnLetsMove"
+                style="@style/home_button_large"
+                android:layout_marginTop="@dimen/_15dp"
+                android:drawableStart="@drawable/ic_list"
+                android:drawableEnd="@drawable/ic_chevron_right"
+                android:drawablePadding="@dimen/_10dp"
+                android:drawableTint="?attr/homeIconStroke"
+                android:gravity="start|center"
+                android:text="@string/let_s_move"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btnPostureAnalysis" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnSurvey"
+                style="@style/home_button_large"
+                android:layout_marginTop="@dimen/_15dp"
+                android:layout_marginBottom="@dimen/_20sp"
+                android:drawableStart="@drawable/ic_magic_wand_01"
+                android:drawableEnd="@drawable/ic_chevron_right"
+                android:drawablePadding="@dimen/_10dp"
+                android:drawableTint="?attr/homeIconStroke"
+                android:gravity="start|center"
+                android:text="@string/survey"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btnLetsMove" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</layout>
+

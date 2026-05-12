@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?attr/bgDefault"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_0dp"
+            app:layout_constraintBottom_toTopOf="@+id/bottomNavigation"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/backButton"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_marginTop="@dimen/_16dp"
+                    android:tint="?attr/iconStroke"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_chevron_left_white"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/titleText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_bold"
+                    android:text="@string/posture"
+                    android:textColor="?attr/textDefault"
+                    android:textSize="@dimen/_18dp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@id/backButton"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/backButton" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/shareButton"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginTop="@dimen/_16dp"
+                    android:layout_marginEnd="@dimen/_16dp"
+                    android:tint="?attr/iconStroke"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_send_02"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/actionPlan1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/_16dp"
+                    android:layout_marginBottom="@dimen/_15dp"
+                    android:background="@drawable/bg_outline_10r_180c21"
+                    android:padding="@dimen/_16dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/titleText">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/didYouKnow"
+                        style="@style/textview_satoshi_bold_20"
+                        android:text="Did You Know?"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/didYouKnowDesc"
+                        style="@style/textview_inter_regular_14sp"
+                        android:layout_marginTop="@dimen/_6dp"
+                        android:text="Improving your joint mobility not only relieves pain but also boosts posture, balance and energy levels."
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/didYouKnow" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/actionPlan2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/_16dp"
+                    android:layout_marginBottom="@dimen/_15dp"
+                    android:background="@drawable/bg_outline_10r_180c21"
+                    android:padding="@dimen/_16dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/actionPlan1">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/goodPosture"
+                        style="@style/textview_satoshi_bold_20"
+                        android:text="Good Posture Supports:"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/goodPostureDesc"
+                        style="@style/textview_inter_regular_14sp"
+                        android:layout_marginTop="@dimen/_10dp"
+                        android:text="Spinal Health: \nReduces strain on joints, discs, and muscles. \n\nEfficient Movement: \nMakes walking, lifting, and exercising easier. \n\nBreathing &amp; Circulation: \nAllows lungs and diaphragm to expand fully. \n\nEnergy Levels: \nLess fatigue from overworked or imbalanced muscles. \n\nPain Prevention: \nHelps avoid neck, back, and joint pain from poor mechanics"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/goodPosture" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/actionPlan3"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/_20dp"
+                    android:layout_marginBottom="@dimen/_15dp"
+                    android:background="@drawable/bg_outline_10r_180c21"
+                    android:padding="@dimen/_16dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/actionPlan2">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/whyThisMatters"
+                        style="@style/textview_satoshi_bold_20"
+                        android:text="Why this matters"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/whyThisMattersStory"
+                        style="@style/textview_white_faded_satoshi_regular_14"
+                        android:text="Posture is more than appearance—it’s a story your body tells."
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/whyThisMatters" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/whyThisMattersDesc"
+                        style="@style/textview_inter_regular_14sp"
+                        android:layout_marginTop="@dimen/_6dp"
+                        android:text="When your posture is balanced, your muscles work in harmony, your joints move freely, and your energy flows efficiently. But when it’s off—even slightly—your body starts to compensate, leading to fatigue, tightness, or pain. This report gives you a clear view of your current posture and the steps to improve it."
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/whyThisMattersStory" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottomNavigation"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_70dp"
+            android:background="?attr/bottomNavBg"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            app:itemBackground="@drawable/posture_summary_nav_bg_selector"
+            app:itemIconSize="24dp"
+            app:itemIconTint="@drawable/bottom_nav_color_selector"
+            app:itemPaddingBottom="8dp"
+            app:itemPaddingTop="8dp"
+            app:itemTextAppearanceActive="@style/TextAppearance.BottomNavigationView.Active"
+            app:itemTextAppearanceInactive="@style/TextAppearance.BottomNavigationView.Inactive"
+            app:itemTextColor="@drawable/bottom_nav_color_selector"
+            app:labelVisibilityMode="labeled"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:menu="@menu/posture_summary_menu" />
+
+        <FrameLayout
+            android:id="@+id/loadingOverlay"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="#80000000"
+            android:clickable="false"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:indeterminateTint="?attr/progressDialog" />
+        </FrameLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="data"
+            type="com.vitalflow.app.ui.home.menu.MenuItem.Child" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/_10dp"
+        android:alpha="0.7"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivChevron"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_home_line"
+            android:tint="?attr/mainMenuTextColor"
+            app:imageResource="@{data.image}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_home_line" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/textview_inter_bold_16"
+            android:layout_marginStart="@dimen/_15dp"
+            android:text="@{data.name}"
+            android:textColor="?attr/mainMenuTextColor"
+            android:textSize="@dimen/_16sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/ivChevron"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Virtual Evaluation" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+

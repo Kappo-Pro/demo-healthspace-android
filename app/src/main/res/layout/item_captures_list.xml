@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.vitalflow.app.data.model.response.OmniRomExerciseResponse.Daum" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:alpha="@{item.exercises == null || item.exercises.size() == 0  ? 0.6f : 1f}"
+        android:background="@drawable/bg_list_item_custom"
+        android:layout_marginBottom="@dimen/_5dp"
+        android:padding="8dp"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingEnd="32dp"
+            android:text="@{item.title}"
+            android:textAlignment="textStart"
+            android:textAllCaps="false"
+            android:textColor="?attr/splashTextColor"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/icon"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Sample" />
+
+        <ImageView
+            android:id="@+id/icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/baseline_arrow_forward_ios_24"
+            app:layout_constraintBottom_toBottomOf="@id/button"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/button"
+            app:tint="?attr/splashTextColor" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+
+

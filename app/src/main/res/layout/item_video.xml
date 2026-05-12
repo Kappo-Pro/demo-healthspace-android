@@ -1,0 +1,80 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:exoplayer="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="strapiExercise"
+            type="com.vitalflow.app.data.model.response.LetsMoveSummaryListResponse.ResponseDataItemProgramSessionResultItemProgramExerciseStrapiExercise" />
+
+        <variable
+            name="exerciseLibrary"
+            type="com.vitalflow.app.data.model.response.LetsMoveSummaryListResponse.ExerciseLibrary" />
+
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="@dimen/_8dp"
+        app:cardCornerRadius="@dimen/_16dp"
+        app:cardElevation="0dp"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivInfo"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_margin="@dimen/_10dp"
+            android:layout_gravity="right"
+            android:src="@drawable/info_circle"
+            android:elevation="10dp" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.media3.ui.PlayerView
+                android:id="@+id/ScreenshotPlayerView"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:background="?attr/bgDefault"
+                app:layout_constraintDimensionRatio="16:9"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <View
+                android:id="@+id/view_video"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:background="@drawable/gradient_overlay"
+                app:layout_constraintBottom_toBottomOf="@id/ScreenshotPlayerView"
+                app:layout_constraintTop_toTopOf="@id/ScreenshotPlayerView" />
+
+            <View
+                android:id="@+id/exercise_name_background"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="?attr/bgSplashText"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/ScreenshotPlayerView" />
+
+            <TextView
+                android:id="@+id/exerciseNameText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/_16dp"
+                android:text="@{exerciseLibrary.title ?? strapiExercise.name}"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_16sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/ScreenshotPlayerView" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+</layout>
+
+

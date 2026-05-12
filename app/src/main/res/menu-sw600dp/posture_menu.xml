@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/spacer_start"
+        android:title=""
+        android:enabled="false"
+        android:checkable="false"
+        android:orderInCategory="1"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/results"
+        android:title="Scan Results"
+        android:orderInCategory="2"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/spacer_middle"
+        android:title=""
+        android:enabled="false"
+        android:checkable="false"
+        android:orderInCategory="3"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/screenshot_posture"
+        android:title="Screenshots"
+        android:orderInCategory="4"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/spacer_end"
+        android:title=""
+        android:enabled="false"
+        android:checkable="false"
+        android:orderInCategory="5"
+        app:showAsAction="never" />
+</menu>

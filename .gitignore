@@ -1,0 +1,42 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+*.jks
+*.keystore
+*.google-services.json
+google-services.json
+
+# Built variants
+/app/build
+/app/dev/release
+/app/prod/release
+*.apk
+*.aab
+
+# Log files
+*.log
+
+# Android Studio 3.0-4.x
+.idea/
+.idea/modules/
+.idea/caches/
+.idea/libraries/
+
+# Kotlin
+.kotlin/
+
+# OS specific
+.DS_Store
+Thumbs.db

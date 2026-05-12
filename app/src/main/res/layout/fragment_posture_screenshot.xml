@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="viewModel"
+            type="com.vitalflow.app.ui.home.omnirom.posture_summary.PostureScreenshotViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/bgDefault">
+
+
+        <LinearLayout
+            android:id="@+id/headerLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="@dimen/_16dp"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageButton
+                android:id="@+id/closeButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/backarrow_white"
+                android:padding="@dimen/_8dp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/posture_analysis"
+                android:textSize="@dimen/_18dp"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="40dp"
+                android:layout_height="0dp"
+                android:visibility="invisible" />
+        </LinearLayout>
+
+
+        <TextView
+            android:id="@+id/scren"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/screenshots"
+            android:paddingBottom="@dimen/_10dp"
+            android:textAlignment="center"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_16sp"
+            android:layout_marginTop="@dimen/_8dp"
+            app:layout_constraintTop_toBottomOf="@id/headerLayout" />
+
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/ScreenshotRecyclerView"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:clipToPadding="false"
+            android:background="?attr/bgDefault"
+            android:paddingHorizontal="@dimen/_16dp"
+            android:paddingVertical="@dimen/_8dp"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintTop_toBottomOf="@id/scren"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
+            tools:listitem="@layout/item_posture_screenshot" />
+        <include
+            android:id="@+id/emptyState"
+            layout="@layout/empty_state"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottomNavigation"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_50dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            app:itemIconSize="24dp"
+            app:itemPaddingTop="8dp"
+            app:itemPaddingBottom="8dp"
+            android:layout_marginBottom="10dp"
+            android:background="@color/color_53389e"
+            app:itemTextColor="@drawable/bottom_nav_color_selector"
+            app:itemIconTint="@drawable/bottom_nav_color_selector"
+            app:itemTextAppearanceActive="@style/TextAppearance.BottomNavigationView.Active"
+            app:itemTextAppearanceInactive="@style/TextAppearance.BottomNavigationView.Inactive"
+            app:labelVisibilityMode="labeled"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:menu="@menu/posture_menu" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="vm"
+            type="com.vitalflow.app.ui.home.letsmove.startsession.camera.CameraViewModel" />
+
+        <import type="android.view.View"/>
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:theme="@style/Theme.VitalFlow.Default">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <!-- Camera Preview Container -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.camera.view.PreviewView
+                    android:id="@+id/viewFinder"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.0"
+                    app:implementationMode="performance"
+                    android:keepScreenOn="true" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Full Screen Video Player -->
+            <androidx.media3.ui.PlayerView
+                android:id="@+id/videoView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:resize_mode="fit"
+                android:layout_centerInParent="true"
+                android:visibility="@{vm.shouldPlayVideo ? View.VISIBLE : View.GONE}"
+                tools:visibility="gone" />
+
+            <!-- Top Bar -->
+            <LinearLayout
+                android:id="@+id/topBar"
+                android:visibility="@{vm.isMainVideoCompleted ? View.VISIBLE :View.GONE}"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#80000000"
+                android:orientation="horizontal"
+                android:padding="16dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/titleText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@{vm.exerciseTitle}"
+                    android:textColor="@android:color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    tools:text="Ear-to-Shoulder Stretch - Left" />
+
+                <!-- Fixed Space element -->
+                <android.widget.Space
+                    android:layout_width="24dp"
+                    android:layout_height="24dp" />
+            </LinearLayout>
+
+            <!-- Back Button -->
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/backButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="@dimen/_15dp"
+                android:layout_marginTop="@dimen/_10dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/backarrow_white"
+                android:tint="@android:color/white"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/topBar" />
+
+
+            <!-- Record Button -->
+<!--            <androidx.appcompat.widget.AppCompatImageButton-->
+<!--                android:id="@+id/ivRecord"-->
+<!--                android:layout_width="@dimen/_60dp"-->
+<!--                android:layout_height="@dimen/_60dp"-->
+<!--                android:layout_marginBottom="@dimen/_40dp"-->
+<!--                android:background="@drawable/record_button"-->
+<!--                android:padding="12dp"-->
+<!--                android:visibility="@{vm.isVideoStarted ? View.GONE : View.VISIBLE}"-->
+<!--                app:layout_constraintBottom_toBottomOf="parent"-->
+<!--                app:layout_constraintEnd_toEndOf="parent"-->
+<!--                app:layout_constraintStart_toStartOf="parent"-->
+<!--                tools:visibility="gone" />-->
+
+            <!-- Done Button -->
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/ivDone"
+                android:layout_width="@dimen/_60dp"
+                android:layout_height="@dimen/_60dp"
+                android:layout_marginBottom="@dimen/_40dp"
+                android:background="@drawable/ic_green_check2"
+                android:padding="12dp"
+                android:visibility="@{vm.isTimerRecCompleted ? View.VISIBLE : View.GONE}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                tools:visibility="gone" />
+
+            <!-- Cancel Button -->
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/ivCancel"
+                android:layout_width="@dimen/_40dp"
+                android:layout_height="@dimen/_40dp"
+                android:layout_marginEnd="@dimen/_10dp"
+                android:layout_marginBottom="@dimen/_40dp"
+                android:background="@drawable/ic_close_red"
+                android:padding="12dp"
+                android:visibility="@{vm.isTimerRecCompleted? View.VISIBLE : View.GONE}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/ivDone"
+                tools:visibility="gone" />
+
+            <!-- Progress Indicator -->
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/progressBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_40dp"
+                android:indeterminate="false"
+                android:max="100"
+                android:visibility="@{vm.progressValue > 0 ? View.VISIBLE : View.GONE}"
+                app:indicatorColor="@color/color_E31B54"
+                app:indicatorInset="0dp"
+                app:indicatorSize="@dimen/_60dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:progress="@{vm.progressValue}"
+                app:trackColor="@{vm.progressValue > 0? @color/color_808080 : @color/color_E31B54}" />
+
+            <!-- Timer Text Inside Progress -->
+            <TextView
+                style="@style/textview_inter_bold_16"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_margin="@dimen/_12dp"
+                android:background="@drawable/ic_circular_e31b54"
+                android:gravity="center"
+                android:text="@{vm.timerRecordingSeconds != null &amp;&amp; !vm.timerRecordingSeconds.isEmpty() ? vm.timerRecordingSeconds : ' '}"
+                android:visibility="@{vm.progressValue > 0 ? View.VISIBLE : View.GONE}"
+                app:layout_constraintBottom_toBottomOf="@+id/progressBar"
+                app:layout_constraintEnd_toEndOf="@+id/progressBar"
+                app:layout_constraintStart_toStartOf="@+id/progressBar"
+                app:layout_constraintTop_toTopOf="@+id/progressBar"
+                tools:text="55" />
+
+            <!-- Large Timer Text -->
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvDuration"
+                style="@style/textview_inter_bold_16"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@{vm.timerSeconds != null &amp;&amp; !vm.timerSeconds.isEmpty() ? vm.timerSeconds : ' '}"
+                android:textSize="@dimen/_100sp"
+                android:visibility="@{vm.timerSeconds == `0` ? View.GONE : View.VISIBLE}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="5" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Mini Video Container -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/miniVideoContainer"
+            android:layout_width="100dp"
+            android:layout_height="120dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="20dp"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="4dp"
+            android:visibility="@{vm.isVideoStarted ? View.VISIBLE :View.GONE}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <androidx.media3.ui.PlayerView
+                android:id="@+id/miniVideo"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:surface_type="texture_view"
+                app:use_controller="false"
+                app:resize_mode="zoom" />
+
+        </androidx.cardview.widget.CardView>
+
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="@{vm.isMainVideoCompleted ? View.GONE :View.VISIBLE}"
+            >
+
+
+            <androidx.media3.ui.PlayerView
+                android:id="@+id/mainvideoView"
+                tools:visibility="visible"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerInParent="true"
+                app:surface_type="texture_view"
+                android:alpha="0.7"
+                app:use_controller="false"
+                android:background="@android:color/transparent"
+                app:resize_mode="fit"
+                android:visibility="@{vm.isMainVideoCompleted ? View.GONE :View.VISIBLE}"
+                />
+
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_marginTop="@dimen/_60dp"
+                android:layout_marginStart="@dimen/_20dp"
+                android:text="@string/str_skip"
+                android:paddingHorizontal="@dimen/_16dp"
+                android:paddingVertical="@dimen/_8dp"
+                android:background="@drawable/bg_outline_white"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_14sp"
+                android:id="@+id/ivClosePlayer" />
+
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+
